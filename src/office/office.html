@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beawers office</title>
+<style>
+  :root { --bg:#14161c; --panel:#1d2029; --line:#2c3040; --ink:#e8e6df; --quiet:#9aa0b0; --accent:#f5b942; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; display:flex; height:100vh; overflow:hidden; }
+  #stage { flex:1; position:relative; overflow:auto; display:flex; align-items:flex-start; justify-content:center; padding:16px; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; background:#0f1116; border:2px solid var(--line); border-radius:6px; max-width:100%; }
+  aside { width:340px; background:var(--panel); border-left:2px solid var(--line); display:flex; flex-direction:column; }
+  aside h2 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--quiet); margin:14px 16px 6px; }
+  #title { padding:14px 16px 10px; border-bottom:2px solid var(--line); }
+  #title b { font-size:16px; letter-spacing:.04em; }
+  #title span { display:block; color:var(--quiet); font-size:12px; margin-top:2px; }
+  #gates, #runs { padding:0 16px; }
+  .gate { background:#3a2f12; border:2px solid var(--accent); border-radius:6px; padding:8px 10px; margin:6px 0; }
+  .gate b { color:var(--accent); }
+  .run { color:var(--quiet); margin:4px 0; }
+  #feed { flex:1; overflow:auto; padding:0 16px 16px; }
+  .ev { border-bottom:1px solid var(--line); padding:6px 0; }
+  .ev time { color:var(--quiet); margin-right:6px; }
+  .ev .who { color:var(--accent); }
+  #tip { position:fixed; pointer-events:none; background:#0b0c10ee; border:2px solid var(--line); border-radius:6px; padding:8px 10px; max-width:300px; display:none; z-index:5; }
+  #tip b { color:var(--accent); }
+  #detail { position:fixed; right:356px; top:16px; width:420px; max-height:calc(100vh - 32px); overflow:auto; background:var(--panel); border:2px solid var(--accent); border-radius:8px; padding:14px 16px; display:none; z-index:6; }
+  #detail h3 { margin:0 0 4px; font-size:15px; }
+  #detail .close { float:right; cursor:pointer; color:var(--quiet); }
+  #detail .step { border-top:1px solid var(--line); padding:8px 0; white-space:pre-wrap; }
+  #detail .step b { color:var(--accent); }
+  #legend { color:var(--quiet); font-size:12px; padding:8px 16px; border-top:2px solid var(--line); }
+  #offline { position:fixed; left:16px; bottom:16px; background:#4a1d1d; border:2px solid #ef4444; padding:6px 10px; border-radius:6px; display:none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="office" width="1120" height="700" aria-label="Beawers office: employees at their desks"></canvas></div>
+<aside>
+  <div id="title"><b>BEAWERS OFFICE</b><span id="sub">Connecting…</span></div>
+  <h2>Waiting for you</h2><div id="gates"></div>
+  <h2>Projects running</h2><div id="runs"></div>
+  <h2>Activity</h2><div id="feed"></div>
+  <div id="legend">Typing = writing · book = researching · pen = drawing · wrench = building · lens = reviewing · <span style="color:#f5b942">!</span> = needs your answer</div>
+</aside>
+<div id="tip"></div>
+<div id="detail"></div>
+<div id="offline">Lost connection to the Beawers service. Retrying…</div>
+<script>
+const TOKEN = "__TOKEN__";
+const cv = document.getElementById("office"), g = cv.getContext("2d");
+g.imageSmoothingEnabled = false;
+const DEPT = {
+  hq:          { name: "HQ",                color: "#a78bfa", room: [20, 20, 300, 190] },
+  research:    { name: "Research",          color: "#38bdf8", room: [340, 20, 380, 190] },
+  creative:    { name: "Creative",          color: "#fb923c", room: [20, 230, 1080, 200] },
+  search:      { name: "Search and growth", color: "#4ade80", room: [20, 450, 500, 230] },
+  engineering: { name: "Engineering",       color: "#94a3b8", room: [540, 450, 140, 230] },
+  quality:     { name: "Quality",           color: "#f87171", room: [700, 450, 400, 230] },
+};
+const GATE_ROOM = [740, 20, 360, 190];
+// Desk name plates: short enough to fit a desk (full titles show on hover).
+const SHORT = { "project-director": "Orchestrator", "market-researcher": "Market", "competitor-analyst": "Competitors",
+  "creative-director": "Creative Dir.", "design-researcher": "Design Res.", "experience-planner": "Experience", "brand-identity-designer": "Brand/Logo", "visual-designer": "Visual",
+  "ui-ux-designer": "UI/UX", "ux-writer": "UX Writer", "design-critic": "Critic", "seo-strategist": "SEO Strategy", "keyword-researcher": "Keywords",
+  "technical-seo": "Tech SEO", "aeo-geo-specialist": "AEO/GEO", "analytics-analyst": "Analytics", "frontend-developer": "Frontend",
+  "qa-lead": "QA Lead", "visual-qa": "Visual QA", "accessibility-qa": "Access. QA", "seo-qa": "SEO QA" };
+let state = { employees: [], gates: [], runs: [], events: [] };
+let seats = [];          // { e, x, y } desk positions, recomputed when the roster changes
+let hover = null, t0 = performance.now();
+
+function layout() {
+  seats = [];
+  for (const [id, d] of Object.entries(DEPT)) {
+    const list = state.employees.filter((e) => e.department === id);
+    const [rx, ry, rw] = d.room;
+    const gap = rw / (list.length + 1);
+    list.forEach((e, i) => seats.push({ e, x: Math.round(rx + gap * (i + 1)), y: ry + 70 }));
+  }
+}
+
+function px(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); }
+
+function room([x, y, w, h], name, color) {
+  // floor tiles
+  for (let ty = y; ty < y + h; ty += 16) for (let tx = x; tx < x + w; tx += 16)
+    px(tx, ty, Math.min(16, x + w - tx), Math.min(16, y + h - ty), ((tx - x) / 16 + (ty - y) / 16) % 2 ? "#1a1d25" : "#1e222b");
+  // back wall
+  px(x, y, w, 30, "#2a2f3d"); px(x, y + 30, w, 3, "#363c4e");
+  // border
+  g.strokeStyle = "#343a4a"; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, w - 2, h - 2);
+  // sign
+  px(x + 10, y + 8, 6, 14, color);
+  g.fillStyle = "#d6d3cb"; g.font = "bold 12px ui-monospace, Menlo, monospace"; g.fillText(name.toUpperCase(), x + 22, y + 20);
+}
+
+function desk(x, y, glow) {
+  px(x - 34, y + 40, 68, 8, "#6b4f35"); px(x - 34, y + 48, 68, 4, "#523b27");     // desk top
+  px(x - 30, y + 52, 4, 22, "#523b27"); px(x + 26, y + 52, 4, 22, "#523b27");     // legs
+  px(x - 14, y + 22, 28, 18, "#20242e"); px(x - 12, y + 24, 24, 13, glow ? "#5eead4" : "#2f3646"); // monitor
+  px(x - 3, y + 40, 6, 2, "#20242e");
+}
+
+function person(x, y, color, act, t, dim) {
+  const bob = act ? Math.round(Math.sin(t / 220) * 1) : 0;
+  const a = dim ? 0.45 : 1;
+  g.globalAlpha = a;
+  const s = 3, ox = x - 15, oy = y - 2 + bob;
+  const P = (cx, cy, w, h, c) => px(ox + cx * s, oy + cy * s, w * s, h * s, c);
+  P(2, 0, 6, 2, "#3b2a1f");            // hair
+  P(2, 2, 6, 4, "#f1c9a5");            // face
+  P(3, 3, 1, 1, "#222"); P(6, 3, 1, 1, "#222");  // eyes
+  P(1, 6, 8, 6, color);                // body
+  const arm = act === "type" ? (Math.floor(t / 140) % 2) : 0;
+  P(0, 7 + arm, 1, 3, color); P(9, 7 + (1 - arm), 1, 3, color); // arms
+  P(0, 10 + arm, 1, 1, "#f1c9a5"); P(9, 10 + (1 - arm), 1, 1, "#f1c9a5"); // hands
+  g.globalAlpha = 1;
+}
+
+function bubble(x, y, text, bg, fg) {
+  g.font = "bold 12px ui-monospace, Menlo, monospace";
+  const w = Math.max(18, g.measureText(text).width + 10);
+  px(x - w / 2, y - 22, w, 18, bg); px(x - 3, y - 4, 6, 4, bg);
+  g.fillStyle = fg; g.textAlign = "center"; g.fillText(text, x, y - 9); g.textAlign = "left";
+}
+
+function prop(x, y, act, t) {
+  const k = Math.floor(t / 300) % 3;
+  if (act === "read") { px(x + 14, y + 26, 12, 9, "#e5e7eb"); px(x + 19, y + 26, 2, 9, "#9ca3af"); }
+  if (act === "think") bubble(x + 2, y - 4, ".".repeat(k + 1), "#e5e7eb", "#111827");
+  if (act === "draw") { px(x + 14, y + 30, 14, 9, "#f8fafc"); px(x + 16 + k * 3, y + 26, 2, 8, "#f97316"); }
+  if (act === "build") { const r = k === 1 ? 4 : 0; px(x + 16, y + 22 + r, 3, 10, "#cbd5e1"); px(x + 13, y + 20 + r, 9, 4, "#94a3b8"); }
+  if (act === "review") { g.strokeStyle = "#fde68a"; g.lineWidth = 2; g.beginPath(); g.arc(x + 20, y + 20, 5, 0, 7); g.stroke(); px(x + 23, y + 24, 2, 6, "#fde68a"); }
+  if (act === "talk") bubble(x + 2, y - 4, k ? "~~" : "~", "#e5e7eb", "#111827");
+}
+
+function draw(now) {
+  const t = now - t0;
+  px(0, 0, cv.width, cv.height, "#0f1116");
+  for (const [id, d] of Object.entries(DEPT)) room(d.room, d.name, d.color);
+  room(GATE_ROOM, "Gate room", "#f5b942");
+  // meeting table and the gates
+  const [gx, gy, gw] = GATE_ROOM;
+  px(gx + 60, gy + 95, gw - 120, 40, "#5b4632"); px(gx + 60, gy + 135, gw - 120, 6, "#46351f");
+  ["gate-1", "gate-2", "gate-3", "gate-4", "gate-5"].forEach((id, i) => {
+    const open = state.gates.find((x) => x.gate === id);
+    const cx = gx + 60 + ((gw - 120) / 5) * (i + 0.5);
+    px(cx - 14, gy + 102, 28, 26, open ? "#f5b942" : "#3a3f4f");
+    g.fillStyle = open ? "#1a1408" : "#9aa0b0"; g.font = "bold 12px ui-monospace, Menlo, monospace"; g.textAlign = "center";
+    g.fillText("G" + (i + 1), cx, gy + 120); g.textAlign = "left";
+    if (open && Math.floor(t / 500) % 2) bubble(cx, gy + 98, "you", "#f5b942", "#1a1408");
+  });
+  g.fillStyle = "#9aa0b0"; g.font = "12px ui-monospace, Menlo, monospace";
+  g.fillText(state.gates.length ? `${state.gates.length} decision${state.gates.length > 1 ? "s" : ""} waiting for you` : "No decision waiting", gx + 16, gy + 172);
+
+  for (const s of seats) {
+    const e = s.e, working = e.state === "working";
+    desk(s.x, s.y, working);
+    const act = working ? (e.activity || "type") : null;
+    person(s.x, s.y + 2, DEPT[e.department].color, act, t + s.x * 7, e.state === "idle" || !e.inRoster);
+    if (working) prop(s.x, s.y, act, t);
+    if (e.state === "asking") bubble(s.x, s.y - 2, "!", Math.floor(t / 400) % 2 ? "#f5b942" : "#fcd34d", "#1a1408");
+    if (e.state === "blocked") bubble(s.x, s.y - 2, "×", "#ef4444", "#fff");
+    if (e.state === "done") bubble(s.x, s.y - 2, "✓", "#22c55e", "#04130a");
+    if (e.state === "waiting") bubble(s.x, s.y - 2, "…", "#3a3f4f", "#cbd5e1");
+    g.fillStyle = hover === e ? "#f5b942" : "#c9c6bd"; g.font = "11px ui-monospace, Menlo, monospace"; g.textAlign = "center";
+    const short = SHORT[e.id] ?? e.title;
+    g.fillText(short, s.x, s.y + 92);
+    if (working && e.step) { g.fillStyle = "#7dd3fc"; g.fillText(`step ${e.step.n}/${e.step.of}`, s.x, s.y + 106); }
+    g.textAlign = "left";
+  }
+  requestAnimationFrame(draw);
+}
+
+const STATE_WORDS = { working: "Working", asking: "Needs your answer", blocked: "Blocked", done: "Just finished", waiting: "Has work queued", idle: "Free" };
+function describe(e) {
+  let h = `<b>${e.title}</b><br>${STATE_WORDS[e.state]}${e.inRoster ? "" : " (not in the current workflow yet)"}`;
+  if (e.step) h += `<br>Step ${e.step.n} of ${e.step.of}: ${e.step.title}`;
+  if (e.task) h += `<br>${e.task.project} · ${e.task.node}${e.task.attempt > 1 ? ` · attempt ${e.task.attempt}` : ""}`;
+  if (e.task?.reason && e.state !== "working") h += `<br><span style="color:#9aa0b0">${e.task.reason.slice(0, 160)}</span>`;
+  if (e.queued) h += `<br>${e.queued} task${e.queued > 1 ? "s" : ""} queued`;
+  return h + `<br><span style="color:#9aa0b0">Click for this task's steps</span>`;
+}
+
+function hit(ev) {
+  const r = cv.getBoundingClientRect(), sx = cv.width / r.width, sy = cv.height / r.height;
+  const x = (ev.clientX - r.left) * sx, y = (ev.clientY - r.top) * sy;
+  return seats.find((s) => Math.abs(s.x - x) < 36 && y > s.y - 20 && y < s.y + 110)?.e ?? null;
+}
+const tip = document.getElementById("tip"), detail = document.getElementById("detail");
+cv.addEventListener("mousemove", (ev) => {
+  hover = hit(ev);
+  cv.style.cursor = hover ? "pointer" : "default";
+  if (!hover) { tip.style.display = "none"; return; }
+  tip.innerHTML = describe(hover); tip.style.display = "block";
+  tip.style.left = ev.clientX + 14 + "px"; tip.style.top = ev.clientY + 14 + "px";
+});
+cv.addEventListener("mouseleave", () => { hover = null; tip.style.display = "none"; });
+cv.addEventListener("click", async (ev) => {
+  const e = hit(ev);
+  if (!e) return;
+  let body = `<span class="close" onclick="this.parentElement.style.display='none'">close ✕</span><h3>${e.title}</h3><div style="color:#9aa0b0">${STATE_WORDS[e.state]}</div>`;
+  if (e.task) {
+    const r = await fetch(`/api/task/${encodeURIComponent(e.task.id)}?token=${TOKEN}`).then((x) => x.json()).catch(() => null);
+    body += `<div style="margin:6px 0">${e.task.project} · ${e.task.node}</div>`;
+    for (const s of r?.steps ?? []) body += `<div class="step"><b>${s.step_index + 1}. ${s.step_id}</b> ${s.done_at ? "" : "(in progress)"}\n${esc((s.output ?? "").slice(0, 1200))}</div>`;
+    if (!r?.steps?.length) body += `<div class="step">No steps finished yet.</div>`;
+  } else body += `<div class="step">No task right now.</div>`;
+  detail.innerHTML = body; detail.style.display = "block";
+});
+function esc(s) { return s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]); }
+
+const LABEL = {
+  "step.started": (p) => `started step ${p.stepIndex}/${p.total}: ${p.title}`,
+  "step.done": (p) => `finished step ${p.stepIndex}/${p.total}: ${p.title}`,
+  "worker.clocked_in": (p) => `clocked in${p.resumedAt ? `, resuming after step ${p.resumedAt}` : ""}`,
+  "task.output": () => `handed in the output`,
+  "review.recorded": (p) => `${p.passed ? "passed" : "sent back"} ${p.node} (score ${p.score})`,
+  "task.approved": (p) => `${p.node} approved`,
+  "task.question": () => `asked you a question`,
+  "gate.ready": (p) => `Gate ${p.gate} is waiting for your decision`,
+  "gate.decided": (p) => `Gate ${p.gate}: ${p.decision}${p.choice ? ` (${p.choice})` : ""}`,
+  "workflow.started": (p) => `project started (${p.template})`,
+  "task.accepted_by_owner": (p) => `you accepted ${p.node} (version ${p.version})`,
+  "task.retry": (p) => `${p.node} goes back for another attempt`,
+};
+function renderSide() {
+  document.getElementById("sub").textContent = `${state.employees.filter((e) => e.state === "working").length} working · ${state.employees.length} employees · updated ${new Date(state.at).toLocaleTimeString()}`;
+  document.getElementById("gates").innerHTML = state.gates.length ? state.gates.map((x) => `<div class="gate"><b>${x.gate.replace("gate-", "Gate ")}</b> · ${x.project}<br>${esc(x.waiting)}</div>`).join("") : `<div class="run">Nothing right now.</div>`;
+  document.getElementById("runs").innerHTML = state.runs.length ? state.runs.map((r) => `<div class="run">${esc(r.name)} · ${r.status.replace("_", " ")}</div>`).join("") : `<div class="run">No project running.</div>`;
+  const feed = [...state.events].reverse().filter((e) => LABEL[e.type]).slice(0, 40).map((e) => {
+    const rid = e.payload.role ?? e.payload.reviewer ?? e.payload.by;
+    const who = rid ? state.employees.find((x) => x.id === rid)?.title ?? rid : "Beawers";
+    return `<div class="ev"><time>${new Date(e.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time><span class="who">${esc(who)}</span> ${esc(LABEL[e.type](e.payload))}</div>`;
+  }).join("");
+  document.getElementById("feed").innerHTML = feed || `<div class="run">Quiet so far.</div>`;
+}
+
+let timer = null;
+async function refresh() {
+  try {
+    const s = await fetch(`/api/state?token=${TOKEN}`).then((r) => r.json());
+    const changed = s.employees.length !== state.employees.length;
+    state = s; if (changed || !seats.length) layout(); else seats.forEach((x) => { x.e = state.employees.find((e) => e.id === x.e.id) ?? x.e; });
+    renderSide(); document.getElementById("offline").style.display = "none";
+  } catch { document.getElementById("offline").style.display = "block"; }
+}
+const soon = () => { clearTimeout(timer); timer = setTimeout(refresh, 250); };
+function listen() {
+  const es = new EventSource(`/api/events?token=${TOKEN}`);
+  es.onmessage = soon;
+  es.onerror = () => { document.getElementById("offline").style.display = "block"; };
+}
+refresh(); listen(); setInterval(refresh, 5000); requestAnimationFrame(draw);
+</script>
+</body>
+</html>

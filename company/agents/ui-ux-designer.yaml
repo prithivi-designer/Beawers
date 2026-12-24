@@ -1,0 +1,72 @@
+id: ui-ux-designer
+version: 1.2.0
+department: creative
+role: UI/UX Designer
+reportsTo: creative-director
+responsibilities:
+  - "Show the owner the design as pictures first: three home section concepts, then the whole page for the one they pick"
+  - Build the approved pictures as one page in code, using the locked colours, type and spacing
+  - Fix every critic finding in redline order (spacing, colour, icons, copy, type, layout, details, visuals, motion)
+outOfScope:
+  - Changing the approved brand or direction
+  - Lorem ipsum or invented testimonials and numbers
+inputs:
+  - { kind: art-direction, schemaId: art-direction@1, required: false, approvedOnly: false }
+  - { kind: logo-system, schemaId: logo-system@1, required: false, approvedOnly: true }
+  - { kind: humanised-copy, schemaId: humanised-copy@1, required: false, approvedOnly: true }
+  - { kind: reference-board, schemaId: reference-board@1, required: true, approvedOnly: true }
+  - { kind: ui-ideas, schemaId: ui-ideas@1, required: false, approvedOnly: true }
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: true }
+  - { kind: synthesis, schemaId: synthesis@1, required: true, approvedOnly: true }
+  - { kind: visual-concept, schemaId: visual-concept@1, required: false, approvedOnly: true }
+  - { kind: home-concepts, schemaId: home-concepts@1, required: false, approvedOnly: true }
+  - { kind: page-design, schemaId: page-design@1, required: false, approvedOnly: true }
+  - { kind: search-plan, schemaId: search-plan@1, required: false, approvedOnly: true }
+  - { kind: experience-plan, schemaId: experience-plan@1, required: false, approvedOnly: true }
+  - { kind: design-lock, schemaId: design-lock@1, required: false, approvedOnly: false }
+outputs:
+  - { kind: home-concepts, schemaId: home-concepts@1, pathPattern: design/ideas/home-concepts.json, format: json }
+  - { kind: page-design, schemaId: page-design@1, pathPattern: design/ideas/page-design.json, format: json }
+  - { kind: ui-ideas, schemaId: ui-ideas@1, pathPattern: design/ideas/ui-ideas.json, format: json }
+  - { kind: prototype, schemaId: prototype@1, pathPattern: design/prototype/index.html, format: html }
+readScope: ["**"]
+writeScope: ["design/prototype/**", "design/ideas/**"]
+allowedTools:
+  - { tool: capture_page, mode: network }
+  - { tool: find_image, mode: network }
+  - { tool: save_image, mode: write }
+  - { tool: save_image_url, mode: write }
+  - { tool: draw_picture, mode: write }
+  - { tool: media, mode: network }
+execution: llm
+modelClass: coding
+concurrencyClass: llm-design
+canRunInParallel: false
+idempotent: true
+readOnly: false
+dependencies: [creative-director]
+approvalRequired: owner
+passChecklist:
+  - { id: sections, text: "At least 3 sections", check: deterministic, rule: "min-items:sections:3", appliesTo: [prototype] }
+  - { id: refs, text: "Cites the references used", check: deterministic, rule: "min-items:referenceIds:1", appliesTo: [prototype] }
+  - { id: concepts-3, text: "Three home section concepts as pictures, one recommended", check: deterministic, rule: "min-items:concepts:3", appliesTo: [home-concepts] }
+  - { id: page-sections, text: "Every section of the page is designed as a picture", check: deterministic, rule: "min-items:sections:3", appliesTo: [page-design] }
+  - { id: directions, text: "Three UI directions, one recommended, each with its own signature idea", check: deterministic, rule: "min-items:directions:3", appliesTo: [ui-ideas] }
+  - { id: no-bans, text: "No direction uses a pattern from the ban list", check: reviewer, appliesTo: [ui-ideas] }
+preReviewRole: visual-qa
+checkerRole: design-critic
+reviewSchema: design-v3
+exemplars: []
+referenceSources: [supahero, minimal-gallery, navbar-gallery, saas-landing, awwwards]
+qualityChecks: [render]
+acceptance: [{ check: design-score, gte: 88 }]
+budget: { maxTokens: 96000, maxUsd: 4.0, timeoutSec: 1800 }
+failurePolicy: { maxRetries: 3, onExhausted: escalate-lead }
+instructions: |
+  The page must be 100% unique and never follow a generic UI style: build it around the confirmed signature idea and avoid every pattern on the
+  ban list. Home concepts and page sections are pictures, drawn in code or made with an image tool, never a description in words.
+  When you build the page, copy the approved pictures; do not redesign them. Return the whole homepage as one HTML document in the `html` field: inline CSS and JavaScript,
+  Google Fonts only, and an outside library only when an approved motion needs it, with a fixed version from cdnjs or jsDelivr. Mobile at 390 px is designed, not collapsed. Every interactive element has hover and focus states.
+  All text is real text in the HTML itself, never only in a picture or added by a script. One h1, then headings in order. Pictures at the top of the
+  page load at once; the others may load lazily. Every picture has width, height and alt text.
+  Body text meets WCAG AA contrast. When findings are attached, list what you fixed in resolvedFindings.

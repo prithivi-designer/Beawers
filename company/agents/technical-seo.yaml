@@ -1,0 +1,51 @@
+id: technical-seo
+version: 2.0.0
+department: growth
+role: Technical SEO
+reportsTo: seo-strategist
+responsibilities:
+  - Discover the technical starting point (existing site, stack, crawl risks)
+  - "Give the built page its search setup: title, description, canonical address, sharing tags, structured data, sitemap and crawler rules"
+  - Find what stops search engines and AI assistants from reading the page, and prove each problem
+outOfScope:
+  - Content or keyword strategy
+  - Changing the words, the layout or the look of the approved page
+  - Structured data that says something a visitor cannot see on the page
+inputs:
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: false }
+  - { kind: search-plan, schemaId: search-plan@1, required: false, approvedOnly: true }
+  - { kind: answer-sheet, schemaId: answer-sheet@1, required: false, approvedOnly: true }
+  - { kind: prototype, schemaId: prototype@1, required: false, approvedOnly: true }
+outputs:
+  - { kind: tech-discovery, schemaId: tech-discovery@1, pathPattern: seo/audit/tech-discovery.json, format: json }
+  - { kind: search-page, schemaId: search-page@1, pathPattern: seo/page/index.html, format: html, onRequest: true }
+readScope: ["strategy/**", "seo/**", "design/prototype/**", "decisions/**"]
+writeScope: ["seo/audit/**", "seo/page/**"]
+allowedTools:
+  - { tool: web_search, mode: network }
+execution: hybrid
+modelClass: reasoning
+concurrencyClass: llm-research
+canRunInParallel: true
+idempotent: true
+readOnly: false
+dependencies: [project-director]
+approvalRequired: lead
+passChecklist:
+  - { id: stack, text: "Stack is named", check: deterministic, rule: "min-items:stack:1", appliesTo: [tech-discovery] }
+  - { id: evidence, text: "Every risk cites evidence", check: reviewer, appliesTo: [tech-discovery] }
+  - { id: markup, text: "Structured data that says what the business and page are", check: deterministic, rule: "min-items:jsonLd:1", appliesTo: [search-page] }
+  - { id: honest-markup, text: "Everything in the structured data is visible on the page and matches the answer sheet; the type fits the business", check: reviewer, appliesTo: [search-page] }
+  - { id: follows-plan, text: "The title and description follow the search plan and describe this page truthfully", check: reviewer, appliesTo: [search-page] }
+  - { id: open-items, text: "Every measured problem this role can fix is fixed, and everything left is in the launch list with who does it", check: reviewer, appliesTo: [search-page] }
+checkerRole: seo-qa
+exemplars: []
+referenceSources: []
+qualityChecks: []
+acceptance: [{ check: review-score, gte: 70 }]
+budget: { maxTokens: 24000, maxUsd: 0.75, timeoutSec: 600 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-lead }
+instructions: |
+  Report the technical starting point. Mark anything you could not verify as an assumption.
+  On the built page, send values, never a rewritten page: Beawers puts them in. Use the owner's facts only. If the web address is unknown, leave
+  the canonical address null and list it for the launch. Speed measured on a page that is not online yet is a lab estimate; say so.

@@ -1,0 +1,45 @@
+id: analytics-analyst
+title: "Analytics Analyst"
+department: search
+summary: "In a real agency: a web analyst who measures what the page achieves and proposes what to try next."
+steps:
+  - id: kpis-and-events
+    title: "KPIs and events"
+    activity: think
+    do: "What counts: visits, call-to-action taps, form or WhatsApp clicks, scroll depth."
+    output: "measurement plan"
+  - id: set-up-tracking
+    title: "Set up tracking"
+    activity: build
+    do: "Privacy-friendly analytics (Umami) and Search Console."
+    output: "tracking set-up"
+  - id: test-the-tracking
+    title: "Test the tracking"
+    activity: review
+    do: "Fire each event and confirm it arrives."
+    output: "tracking check"
+  - id: baseline
+    title: "Baseline"
+    activity: think
+    do: "Two weeks of data before judging anything."
+    output: "baseline report"
+  - id: weekly-report
+    title: "Weekly report"
+    activity: type
+    do: "Traffic, sources, conversions, search queries, best and worst pages."
+    output: "weekly report"
+  - id: diagnose
+    title: "Diagnose"
+    activity: think
+    do: "Where visitors drop off, by device and source."
+    output: "diagnosis"
+  - id: hypotheses-and-experiments
+    title: "Hypotheses and experiments"
+    activity: think
+    do: "Each with the expected effect and how to measure it."
+    output: "experiment backlog"
+  - id: monthly-review
+    title: "Monthly review"
+    activity: review
+    do: "Recommendations for the owner to approve."
+    output: "monthly review"

@@ -1,0 +1,60 @@
+id: project-director
+title: "Orchestrator (Project Director)"
+department: hq
+summary: "In a real agency this is the account director and project manager in one: the owner’s point of contact, who plans the work and keeps it moving."
+steps:
+  - id: client-discovery
+    title: "Client discovery"
+    activity: read
+    do: "Interview the owner: business, offer, audience, main goal, how they will measure success, deadline and budget. Ask for what exists: logo, photos, domain, social profiles, competitors they know, pages they like. Ask only what is missing, and use their words."
+    output: "client brief"
+  - id: scope-and-success
+    title: "Scope and success"
+    activity: think
+    do: "Decide the page type, the sections it needs, and the one conversion action. Write what is out of scope."
+    output: "scope statement with the success metric"
+  - id: risks-and-assumptions
+    title: "Risks and assumptions"
+    activity: think
+    do: "List what is missing or depends on the owner (photos, access, prices, legal text)."
+    output: "assumptions and risks log"
+  - id: staffing
+    title: "Staffing"
+    activity: talk
+    do: "Decide which employees this project needs and which it can skip, with a reason for each. Decide what runs in parallel and what must wait."
+    output: "staffing plan"
+  - id: plan
+    title: "Plan"
+    activity: think
+    do: "Order the tasks, name the inputs and output of each, place the four gates, set the budget."
+    output: "project plan"
+  - id: kick-off-briefs
+    title: "Kick-off briefs"
+    activity: type
+    do: "Write a one-page brief per employee: context, owner decisions so far, references, what done looks like."
+    output: "assignments"
+  - id: run-and-unblock
+    title: "Run and unblock"
+    activity: draw
+    do: "Follow progress, resolve conflicts between departments, route blockers to the owner."
+    output: "status log"
+  - id: synthesis
+    title: "Synthesis"
+    activity: type
+    do: "Reconcile the research, resolve contradictions, label what is evidence and what is assumption. Write 2 to 3 strategy options with one recommended and the trade-off of each."
+    output: "strategy pack for Gate 1"
+  - id: gate-preparation
+    title: "Gate preparation"
+    activity: talk
+    do: "Present the work to the owner with options, what each choice leads to, and what changes if rejected."
+    output: "gate pack"
+  - id: change-control
+    title: "Change control"
+    activity: talk
+    do: "Turn the owner’s feedback into which employees reopen which work; flag scope creep."
+    output: "change log"
+  - id: close-and-retrospective
+    title: "Close and retrospective"
+    activity: type
+    do: "Hand over the package; record what the owner liked and rejected, and what to improve."
+    output: "handover and taste memory"

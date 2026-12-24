@@ -1,0 +1,117 @@
+id: ui-ux-designer
+title: "UI/UX Designer"
+department: creative
+summary: "In a real agency: a product or web designer who turns strategy, brand and copy into a usable, good-looking page."
+steps:
+  - id: read-the-inputs
+    title: "Read the inputs"
+    activity: read
+    do: "Brief, strategy, SEO page brief, art direction, logo, palette, references, assets, copy deck."
+    output: "UX brief"
+  - id: visitor-and-goal
+    title: "Visitor and goal"
+    activity: think
+    do: "Who arrives, from where, what they want to know, and the one action the page is for."
+    output: "journey and page goal"
+  - id: signature-ideas
+    title: "Signature ideas"
+    activity: think
+    do: "When the brief has an experience plan, take its three routes as they are and write down how each one looks in the home section. Without a plan, invent three different signature ideas for this brand: one distinctive idea each, such as a scroll story, an interactive product demo as the hero, a navigation metaphor, or a layout built from the brand's own shapes. Check each against the ban list of generic patterns."
+    output: "three signature ideas with why only this brand"
+  - id: ui-direction-boards
+    title: "UI direction boards"
+    activity: draw
+    do: "Make a picture board for each direction: hero composition, type treatment, colour and mood. Generate them with your image tool and keep each prompt; with no image tool, build them from open-licence images. These are shown to the owner at Gate 2."
+    output: "three UI direction boards"
+    requires:
+      - { evidence: [generated], min: 3, whenMedia: true }
+      - { evidence: [image], min: 3, whenMedia: false }
+  - id: home-section-concepts
+    title: "Home section concepts"
+    activity: draw
+    do: "For each of the three ideas, make two pictures: the home section at desktop size and the same design at phone size. Draw them with beawers_draw_picture, size desktop with alsoPhone, so the real headline, buttons and the owner's locked logo are exact; keep each drawing to this one section. Or generate them with your image tool and save them with beawers_save_image_url. For photos, textures and objects follow the photo rules in your brief: put saved pictures in the drawing, or draw the object well in SVG, canvas or 3D; no grey boxes. The three must differ in composition, type and depth, not only in colour. Look at each picture: if it could belong to another business, or shows a sign of AI-made design (small spaced capital labels, 01 02 03 numbering, equal cards, one coloured word in the headline, cream with a serif and terracotta by default), change the idea, not the colour. This is not the site yet. On a later round, change what the owner asked for and keep what they liked."
+    output: "three home section concepts, each with a desktop and a phone picture"
+    requires:
+      - { evidence: [generated, drawn], min: 6 }
+  - id: page-sections
+    title: "Page sections"
+    activity: draw
+    do: "Take only the home concept the owner chose. Make one desktop picture for every other section, in the order and with the layouts of the section plan, with the real copy. They clearly belong to the same page: same type, colours and signature idea, but no section repeats the layout of the one before it. Draw them with beawers_draw_picture (add alsoPhone when the phone layout is not obvious), or generate them with your image tool with the chosen home picture as a reference. The home section is already approved, so reuse its pictures. Write each drawing cleanly: Beawers hands its code to the builder later. When the owner rejects some sections, redo only those, with from and small edits where you can."
+    output: "a picture for every section of the page"
+    requires:
+      - { evidence: [generated, drawn], min: 2 }
+  - id: motion-storyboard
+    title: "Motion storyboard"
+    activity: draw
+    do: "Turn the motion of the chosen route into one to six motions the owner can judge. Give each one a job: explain, show how the product works, or guide the eye. For each, draw one strip with beawers_draw_picture, size strip, showing its start, middle and end side by side, and write down what triggers it, what moves and for how long, the still version for reduced motion and what happens on a phone. Use 3D only when the plan calls for it. Never fade every section in, never move text people are reading, never take over scrolling."
+    output: "one strip of frames and a description per motion"
+    requires:
+      - { evidence: [generated, drawn], min: 1 }
+  - id: page-assets
+    title: "Page assets"
+    activity: draw
+    do: "List the separate photos, illustrations and textures the approved pictures need, and get each one the way the photo rules in your brief say: the owner's own photos first, then what those rules allow. Draw illustrations and textures with beawers_draw_picture. Do not cut up the design pictures and do not put text in the images. Shapes and 3D objects you build in the page itself need no file."
+    output: "saved image files for the page"
+    requires:
+      - { evidence: [generated, drawn], min: 1, whenMedia: true, unless: owner-photos }
+      - { evidence: [image, drawn], min: 1, whenMedia: false, unless: owner-photos }
+  - id: build-the-page
+    title: "Build the page"
+    activity: build
+    do: "Open the approved picture of each section and build it in HTML and CSS to match: composition, proportions, type, colour and spacing. If the brief contains the code behind the pictures, build from that code. Use the locked colours, fonts and spacing exactly, the real copy, the vector logo and the saved assets. Do not add, remove or redesign sections."
+    output: "the page, section by section"
+  - id: information-architecture
+    title: "Information architecture"
+    activity: think
+    do: "When the brief has a section plan for the chosen concept, use its sections, ids and order exactly and assign the approved copy to them. Without a plan, order the sections by the questions this visitor asks."
+    output: "page architecture"
+  - id: wireframes
+    title: "Wireframes"
+    activity: draw
+    do: "Low-fidelity layouts for desktop and mobile, with the content slots and character limits for the writer."
+    output: "wireframes"
+  - id: concept-round
+    title: "Concept round"
+    activity: draw
+    do: "Build one rendered concept under the Creative Director’s constraint."
+    output: "rendered concept"
+  - id: design-system
+    title: "Design system"
+    activity: draw
+    do: "After selection: tokens, type scale, grid, spacing, components and their states."
+    output: "design system, locked"
+  - id: full-page
+    title: "Full page"
+    activity: draw
+    do: "Design every section from the system, the copy and the assets; render it."
+    output: "rendered page"
+  - id: motion-and-3d
+    title: "Motion and 3D"
+    activity: build
+    do: "Build every motion the owner approved, and only those, on the finished still page. Prefer CSS, scroll-driven animations and small scripts; use GSAP or Three.js from cdnjs or jsDelivr, with a fixed version, only when a motion needs it. Animate transform and opacity. Start from content that is visible without scripts. With prefers-reduced-motion show the still version. For 3D: check that WebGL works and show a still picture if not, build shapes in code, draw textures on a canvas or embed them as data: URLs, limit the pixel ratio to 2, load it only when it comes near the screen and stop drawing when it is out of view. Never take over scrolling. Beawers tests all of this on desktop and phone."
+    output: "the approved motions, working"
+  - id: states-and-motion
+    title: "States and motion"
+    activity: draw
+    do: "Hover, focus, active, menu, form and error states. In a page without an approved motion plan, add motion only where it has a purpose, with a reduced-motion alternative."
+    output: "interaction states"
+  - id: responsive
+    title: "Responsive"
+    activity: draw
+    do: "Design 1440, 1024 and 390 px separately; check touch targets and reading length."
+    output: "responsive page"
+  - id: accessibility-pass
+    title: "Accessibility pass"
+    activity: review
+    do: "Contrast, focus order, heading structure, text size, tap targets."
+    output: "accessibility notes"
+  - id: revise
+    title: "Revise"
+    activity: think
+    do: "Fix the Visual QA and Design Critic findings in redline order: spacing, colour, icons, copy, type, layout, details, visuals, motion."
+    output: "revised page"
+  - id: developer-hand-off
+    title: "Developer hand-off"
+    activity: type
+    do: "Spec, tokens and assets for the Frontend Developer."
+    output: "hand-off package"

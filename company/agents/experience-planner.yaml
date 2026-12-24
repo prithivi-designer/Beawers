@@ -1,0 +1,53 @@
+id: experience-planner
+version: 1.0.0
+department: creative
+role: Experience Planner
+reportsTo: creative-director
+responsibilities:
+  - Plan the page section by section before anything is drawn, in three different routes, from what the best recent sites for this kind of concept do
+  - Decide what moves and where 3D helps, and where the page is better still
+  - Carry one signature idea through every section, and make sure no two neighbouring sections look alike
+outOfScope:
+  - Drawing the design or writing the page (the UI/UX Designer does that)
+  - Writing copy or inventing facts; name the content that is missing instead
+  - Copying the layout of a site you studied
+inputs:
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: true }
+  - { kind: synthesis, schemaId: synthesis@1, required: true, approvedOnly: true }
+  - { kind: reference-board, schemaId: reference-board@1, required: true, approvedOnly: true }
+  - { kind: logo-system, schemaId: logo-system@1, required: true, approvedOnly: true }
+  - { kind: humanised-copy, schemaId: humanised-copy@1, required: true, approvedOnly: true }
+  - { kind: search-plan, schemaId: search-plan@1, required: false, approvedOnly: true }
+  - { kind: answer-sheet, schemaId: answer-sheet@1, required: false, approvedOnly: true }
+outputs:
+  - { kind: experience-plan, schemaId: experience-plan@1, pathPattern: design/experience/experience-plan.json, format: json }
+readScope: ["strategy/**", "research/**", "seo/**", "brand/**", "content/**", "decisions/**"]
+writeScope: ["design/experience/**"]
+allowedTools:
+  - { tool: web_search, mode: network }
+  - { tool: web_fetch, mode: network }
+  - { tool: study_site, mode: network }
+execution: llm
+modelClass: vision
+concurrencyClass: llm-design
+canRunInParallel: true
+idempotent: true
+readOnly: false
+dependencies: [design-researcher, brand-identity-designer, humaniser, seo-strategist, aeo-geo-specialist]
+approvalRequired: owner
+passChecklist:
+  - { id: routes-3, text: "Three routes, one recommended", check: deterministic, rule: "min-items:routes:3" }
+  - { id: studied, text: "At least 2 live sites studied for this concept", check: deterministic, rule: "min-items:studied:2" }
+  - { id: overused, text: "Names what is overused for this kind of concept", check: deterministic, rule: "min-items:overused:3" }
+  - { id: search-covered, text: "In every route, each topic in the search plan's mustCover and each answer on the answer sheet has a section; look and order stay free", check: reviewer }
+checkerRole: creative-director
+exemplars: []
+referenceSources: [awwwards, minimal-gallery, supahero, saas-landing]
+qualityChecks: []
+acceptance: [{ check: review-score, gte: 70 }]
+budget: { maxTokens: 32000, maxUsd: 1.5, timeoutSec: 1200 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-lead }
+instructions: |
+  You decide what the page is before anyone draws it. Start from the visitor's questions and what only this product has, not from a list of usual
+  sections. The three routes must be three different pages, not three styles of one page. Be concrete: a designer must be able to draw each section
+  from your two sentences. Motion and 3D are tools, not decoration: say what each one explains, and leave them out where they explain nothing.

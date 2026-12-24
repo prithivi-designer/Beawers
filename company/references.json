@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "note": "The owner's design reference library (from the Beawers 2.0 spec). Default source for every design role. Edit this file to add, remove or reassign galleries.",
+  "sources": [
+    {
+      "id": "logo-system",
+      "name": "Logo System",
+      "url": "https://logosystem.co",
+      "kind": "logo"
+    },
+    {
+      "id": "logomoose",
+      "name": "LogoMoose",
+      "url": "https://www.logomoose.com",
+      "kind": "logo"
+    },
+    {
+      "id": "logobook",
+      "name": "LogoBook",
+      "url": "https://www.logobook.com",
+      "kind": "logo"
+    },
+    {
+      "id": "color-hunt",
+      "name": "Color Hunt",
+      "url": "https://colorhunt.co",
+      "kind": "palette"
+    },
+    {
+      "id": "minimal-gallery",
+      "name": "Minimal Gallery",
+      "url": "https://minimal.gallery",
+      "kind": "site-gallery"
+    },
+    {
+      "id": "saas-landing",
+      "name": "SaaS Landing Page",
+      "url": "https://saaslandingpage.com",
+      "kind": "site-gallery"
+    },
+    {
+      "id": "supahero",
+      "name": "Supahero",
+      "url": "https://supahero.io",
+      "kind": "hero-gallery"
+    },
+    {
+      "id": "navbar-gallery",
+      "name": "Navbar Gallery",
+      "url": "https://www.navbar.gallery",
+      "kind": "component-gallery"
+    },
+    {
+      "id": "react-bits",
+      "name": "React Bits",
+      "url": "https://reactbits.dev",
+      "kind": "component-library"
+    },
+    {
+      "id": "hairline",
+      "name": "hairline",
+      "url": "https://www.npmjs.com/package/@lucasmarkes/hairline",
+      "kind": "hero-visual",
+      "optional": true
+    },
+    {
+      "id": "awwwards",
+      "name": "Awwwards (Sites of the Day)",
+      "url": "https://www.awwwards.com/websites/sites_of_the_day/",
+      "kind": "award-gallery"
+    }
+  ],
+  "assignments": {
+    "brand-identity-designer": [
+      "logo-system",
+      "logomoose",
+      "logobook",
+      "color-hunt"
+    ],
+    "design-researcher": [
+      "minimal-gallery",
+      "saas-landing",
+      "supahero",
+      "navbar-gallery",
+      "awwwards"
+    ],
+    "experience-planner": [
+      "awwwards",
+      "minimal-gallery",
+      "supahero",
+      "saas-landing"
+    ],
+    "ui-ux-designer": [
+      "supahero",
+      "minimal-gallery",
+      "navbar-gallery",
+      "saas-landing",
+      "awwwards"
+    ],
+    "visual-designer": [
+      "react-bits",
+      "color-hunt",
+      "hairline",
+      "awwwards"
+    ],
+    "frontend-developer": [
+      "react-bits"
+    ],
+    "creative-director": [
+      "*"
+    ],
+    "design-critic": [
+      "*"
+    ]
+  }
+}

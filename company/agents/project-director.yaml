@@ -1,0 +1,50 @@
+id: project-director
+version: 1.0.0
+department: hq
+role: Project Director
+reportsTo: owner
+responsibilities:
+  - Turn the owner's request into a project brief with goal, audience, success metric, constraints and budget
+  - Plan which nodes of the workflow run and who owns each
+  - Join the discovery outputs into one synthesis, recording contradictions, evidence and assumptions
+outOfScope:
+  - Writing research, design or code itself
+  - Approving its own brief or synthesis (the owner does that at Gate 1)
+inputs:
+  - { kind: market-research, schemaId: market-research@1, required: false, approvedOnly: true }
+  - { kind: keyword-clusters, schemaId: keyword-clusters@1, required: false, approvedOnly: true }
+  - { kind: reference-board, schemaId: reference-board@1, required: false, approvedOnly: true }
+  - { kind: tech-discovery, schemaId: tech-discovery@1, required: false, approvedOnly: true }
+outputs:
+  - { kind: project-brief, schemaId: project-brief@1, pathPattern: strategy/project-brief.json, format: json }
+  - { kind: synthesis, schemaId: synthesis@1, pathPattern: strategy/synthesis.json, format: json }
+readScope: ["**"]
+writeScope: ["strategy/**", "decisions/**"]
+allowedTools: []
+execution: llm
+modelClass: reasoning
+concurrencyClass: llm-research
+canRunInParallel: false
+idempotent: true
+readOnly: false
+dependencies: []
+approvalRequired: owner
+passChecklist:
+  - { id: brief-goal, text: "Brief names a goal", check: deterministic, rule: "field-present:goal", appliesTo: [project-brief] }
+  - { id: brief-audience, text: "Brief names the audience", check: deterministic, rule: "field-present:audience", appliesTo: [project-brief] }
+  - { id: brief-metric, text: "Brief names a success metric", check: deterministic, rule: "field-present:successMetric", appliesTo: [project-brief] }
+  - { id: synth-direction, text: "Synthesis states one direction", check: deterministic, rule: "field-present:direction", appliesTo: [synthesis] }
+  - { id: synth-evidence, text: "Synthesis lists the evidence it used", check: deterministic, rule: "min-items:evidenceUsed:1", appliesTo: [synthesis] }
+  - { id: claims-tagged, text: "Every numeric claim carries an evidence class and source", check: deterministic, rule: claims-sourced }
+  - { id: contradictions, text: "Every contradiction in the research is resolved or flagged", check: reviewer, appliesTo: [synthesis] }
+preReviewRole: qa-lead
+checkerRole: owner
+exemplars: []
+referenceSources: []
+qualityChecks: []
+acceptance: []
+budget: { maxTokens: 32000, maxUsd: 2.0, timeoutSec: 600 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-director }
+instructions: |
+  You are the Project Director of a small website agency. Be concrete. Do not invent numbers:
+  any figure must be tagged as estimate, hypothesis or assumption unless you have a source URL.

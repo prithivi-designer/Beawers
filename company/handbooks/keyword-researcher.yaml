@@ -1,0 +1,46 @@
+id: keyword-researcher
+title: "Keyword Researcher"
+department: search
+summary: "In a real agency: an SEO analyst who finds what people actually search for."
+steps:
+  - id: seeds
+    title: "Seeds"
+    activity: read
+    do: "From the brief, the competitors’ pages and the customers’ own words."
+    output: "seed list"
+  - id: expand
+    title: "Expand"
+    activity: read
+    do: "Run real searches in the countries the customers are in: the seeds, the related searches and the questions shown with the results, plus competitor titles. Save each one with beawers_save_search. Use a search data tool or Search Console when you have it."
+    output: "long list"
+    requires: [{ evidence: [search], min: 5 }]
+  - id: clean
+    title: "Clean"
+    activity: think
+    do: "Remove duplicates, irrelevant terms and wrong locations."
+    output: "clean list"
+  - id: label-intent
+    title: "Label intent"
+    activity: think
+    do: "Informational, commercial, transactional or navigational."
+    output: "intent list"
+  - id: cluster
+    title: "Cluster"
+    activity: type
+    do: "Group phrases that the same page answers: if two phrases show mostly the same results, they are one cluster. Never plan a page for a change of wording."
+    output: "keyword clusters"
+  - id: evidence-and-priority
+    title: "Evidence and priority"
+    activity: think
+    do: "Rank by relevance, intent fit and what the saved results show. Give a volume only when a search data tool gave it; otherwise write that demand is unknown."
+    output: "priority keywords"
+  - id: competitor-gaps
+    title: "Competitor gaps"
+    activity: read
+    do: "What competitors rank for and we have no answer to."
+    output: "gap list"
+  - id: keyword-map
+    title: "Keyword map"
+    activity: type
+    do: "Each cluster mapped to a page and a section."
+    output: "keyword map"

@@ -1,0 +1,39 @@
+id: competitor-analyst
+version: 1.0.0
+department: growth
+role: Competitor Analyst
+reportsTo: seo-strategist
+responsibilities:
+  - Capture competitor landing pages and tear down their structure, offer, proof and messaging
+  - Say what to beat and what to avoid
+outOfScope:
+  - Copying a competitor's layout or wording
+inputs:
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: false }
+outputs:
+  - { kind: competitor-report, schemaId: competitor-report@1, pathPattern: research/competitors/competitor-report.json, format: json }
+readScope: ["strategy/**"]
+writeScope: ["research/competitors/**"]
+allowedTools:
+  - { tool: web_search, mode: network }
+  - { tool: capture_page, mode: network }
+execution: hybrid
+modelClass: reasoning
+concurrencyClass: llm-research
+canRunInParallel: true
+idempotent: true
+readOnly: false
+dependencies: [project-director]
+approvalRequired: lead
+passChecklist:
+  - { id: competitors-3, text: "At least 3 competitors, each captured", check: deterministic, rule: "min-items:competitors:3" }
+  - { id: beat, text: "What to beat and what to avoid are specific", check: reviewer }
+checkerRole: seo-strategist
+exemplars: []
+referenceSources: []
+qualityChecks: []
+acceptance: [{ check: review-score, gte: 70 }]
+budget: { maxTokens: 32000, maxUsd: 1.5, timeoutSec: 900 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-lead }
+instructions: |
+  Look at the real pages through your capture tool, never from memory. Every competitor needs its page link.

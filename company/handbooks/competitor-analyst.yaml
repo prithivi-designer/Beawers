@@ -1,0 +1,67 @@
+id: competitor-analyst
+title: "Competitor Analyst"
+department: research
+summary: "In a real agency: a competitive intelligence analyst who studies rivals before launch and watches them afterwards."
+steps:
+  - id: watch-list
+    title: "Watch list"
+    activity: read
+    do: "choose the competitors and the signals that matter."
+    output: "watch list"
+  - id: capture
+    title: "Capture"
+    activity: build
+    do: "save each page at desktop and mobile size with the HTML and date."
+    output: "page captures"
+    requires:
+      - { evidence: [capture], min: 3 }
+  - id: teardown
+    title: "Teardown"
+    activity: read
+    do: "section order, headline, offer, call to action, proof, pricing, forms, speed."
+    output: "structure map"
+  - id: messaging
+    title: "Messaging"
+    activity: type
+    do: "how they talk, what they promise, what they avoid."
+    output: "messaging notes"
+  - id: search-snapshot
+    title: "Search snapshot"
+    activity: read
+    do: "titles, headings, schema and target keywords from a crawl."
+    output: "SEO snapshot"
+  - id: gaps
+    title: "Gaps"
+    activity: think
+    do: "what they all do, what none does, what to beat and what to avoid."
+    output: "gap list"
+  - id: report
+    title: "Report"
+    activity: type
+    do: "Report"
+    output: "competitor report"
+  - id: snapshot
+    title: "Snapshot"
+    activity: read
+    do: "the watched pages again."
+    output: "daily snapshot"
+  - id: compare
+    title: "Compare"
+    activity: review
+    do: "with yesterday: prices, offers, headlines, new pages."
+    output: "change log"
+  - id: classify-and-rate
+    title: "Classify and rate"
+    activity: think
+    do: "each change by how much it matters to us."
+    output: "alerts"
+  - id: propose-a-response
+    title: "Propose a response"
+    activity: think
+    do: "for the owner to approve; nothing changes on the live site by itself."
+    output: "action proposals"
+  - id: weekly-digest
+    title: "Weekly digest"
+    activity: type
+    do: "Weekly digest"
+    output: "weekly summary"

@@ -1,0 +1,45 @@
+id: visual-qa
+title: "Visual QA"
+department: quality
+summary: "In a real agency: a QA tester who looks at the real page on real screens and finds what is broken."
+steps:
+  - id: render
+    title: "Render"
+    activity: build
+    do: "1440, 1024 and 390 px in Chromium, WebKit and Firefox."
+    output: "screenshots"
+  - id: compare-with-the-design
+    title: "Compare with the design"
+    activity: review
+    do: "Side by side with what the owner approved at Gate 3."
+    output: "visual comparison"
+  - id: layout-defects
+    title: "Layout defects"
+    activity: think
+    do: "Overflow, overlap, clipping, alignment, spacing, unbalanced columns."
+    output: "layout findings"
+  - id: asset-defects
+    title: "Asset defects"
+    activity: think
+    do: "Broken images, wrong crops, fonts that failed, missing favicon."
+    output: "asset findings"
+  - id: interactions
+    title: "Interactions"
+    activity: build
+    do: "Menu, calls to action, forms, hover and focus, anchors, scrolling."
+    output: "interaction results"
+  - id: console-and-network
+    title: "Console and network"
+    activity: think
+    do: "Errors and failed requests."
+    output: "technical findings"
+  - id: log-defects
+    title: "Log defects"
+    activity: type
+    do: "Each one with a screenshot, the element, the screen size and the expected result."
+    output: "defect list"
+  - id: verdict
+    title: "Verdict"
+    activity: review
+    do: "Pass, or send back with the list."
+    output: "verdict"

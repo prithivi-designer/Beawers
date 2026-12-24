@@ -1,0 +1,60 @@
+id: frontend-developer
+title: "Frontend Developer"
+department: engineering
+summary: "In a real agency: a front-end developer who builds the approved design as a fast, accessible, search-friendly site."
+steps:
+  - id: read-the-inputs
+    title: "Read the inputs"
+    activity: read
+    do: "Approved design, design system, copy deck, assets, SEO page brief; ask questions before writing code."
+    output: "build plan"
+  - id: plan-the-build
+    title: "Plan the build"
+    activity: build
+    do: "Astro, the component list, the content structure, the performance budget."
+    output: "technical plan"
+  - id: set-up
+    title: "Set up"
+    activity: build
+    do: "Project in its own branch, tooling, linting, the design tokens as CSS variables."
+    output: "project scaffold"
+  - id: build-components
+    title: "Build components"
+    activity: build
+    do: "From the design system, with semantic HTML and accessible behaviour."
+    output: "component library"
+  - id: assemble-the-page
+    title: "Assemble the page"
+    activity: build
+    do: "Each section, responsive at every size."
+    output: "built page"
+  - id: interactions
+    title: "Interactions"
+    activity: build
+    do: "States, menu, forms and the WhatsApp or booking call to action."
+    output: "working interactions"
+  - id: seo-implementation
+    title: "SEO implementation"
+    activity: build
+    do: "Metadata, structured data, sitemap, robots, social cards, favicon and icons from the logo pack."
+    output: "SEO-ready build"
+  - id: performance
+    title: "Performance"
+    activity: build
+    do: "Responsive images in AVIF and WebP, font loading, minimal JavaScript; mobile Lighthouse 90 or more, layout shift 0.1 or less."
+    output: "performance report"
+  - id: cross-browser-check
+    title: "Cross-browser check"
+    activity: review
+    do: "Chromium, WebKit and Firefox."
+    output: "browser check"
+  - id: self-check
+    title: "Self-check"
+    activity: review
+    do: "axe, keyboard walk, visual comparison with the approved design."
+    output: "self-QA notes"
+  - id: hand-off
+    title: "Hand-off"
+    activity: type
+    do: "Read-me and deploy steps."
+    output: "release candidate"

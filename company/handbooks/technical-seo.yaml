@@ -1,0 +1,55 @@
+id: technical-seo
+title: "Technical SEO"
+department: search
+summary: "In a real agency: a technical SEO specialist who makes sure search engines can crawl, render and understand the page."
+steps:
+  - id: technical-discovery
+    title: "Technical discovery"
+    activity: read
+    do: "Before design: domain, hosting, stack, existing site, redirects, constraints."
+    output: "technical discovery"
+  - id: build-requirements
+    title: "Build requirements"
+    activity: build
+    do: "URL, canonical, robots, sitemap, schema, performance budget, image rules."
+    output: "technical requirements"
+  - id: read-the-page
+    title: "Read the built page"
+    activity: read
+    do: "Read the approved page, the search plan and the answer sheet. Note which facts are visible on the page; only those may go into structured data."
+    output: "facts on the page and gaps"
+  - id: crawl
+    title: "Crawl"
+    activity: build
+    do: "What a crawler gets: is all the text in the HTML before scripts run, are the links real links, is anything hidden by noindex. On a live site also status codes and redirects."
+    output: "crawl report"
+  - id: audit
+    title: "Audit"
+    activity: review
+    do: "Metadata, headings, canonical, robots, sitemap, structured data, images (alt text, dimensions), internal links, JavaScript rendering, each issue with evidence."
+    output: "audit"
+  - id: head-and-markup
+    title: "Head tags and structured data"
+    activity: build
+    do: "Write the title, description, canonical address, sharing tags and structured data for the closest business or product type. Use only facts visible on the page. FAQ markup no longer gives a rich result in Google, so do not add it for that reason."
+    output: "search setup values"
+  - id: performance
+    title: "Performance"
+    activity: build
+    do: "What will slow the first view: picture sizes and formats, lazy pictures at the top, fonts, scripts, movement of the layout. Targets for real visitors: largest paint 2.5 s or less, response to a tap (INP) 200 ms or less, layout shift 0.1 or less. Label anything measured before launch as a lab estimate."
+    output: "performance report"
+  - id: launch-list
+    title: "Launch list"
+    activity: type
+    do: "Everything that must happen before or at launch and who does it: web address, missing facts, Search Console and Bing Webmaster Tools, sitemap, and hosting that lets Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot and PerplexityBot in."
+    output: "launch list"
+  - id: prioritise-fixes
+    title: "Prioritise fixes"
+    activity: think
+    do: "Blocker, major or minor, each with its evidence."
+    output: "fix tickets"
+  - id: re-check-and-sign-off
+    title: "Re-check and sign off"
+    activity: review
+    do: "After the fixes; save a baseline for the daily drift check."
+    output: "technical sign-off and baseline"

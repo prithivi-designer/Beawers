@@ -1,0 +1,44 @@
+id: creative-director
+version: 1.1.0
+department: creative
+role: Creative Director
+reportsTo: project-director
+responsibilities:
+  - Own the quality of the department's outputs
+  - Select the winning concept by comparing the rendered concepts side by side, and lock the design tokens
+  - Review specialists' work independently, with a fresh context, against their pass/fail checklist
+outOfScope:
+  - Silently fixing work under review; findings go back to the owning role
+inputs:
+  - { kind: visual-concept, schemaId: visual-concept@1, required: false, approvedOnly: true }
+  - { kind: logo-system, schemaId: logo-system@1, required: true, approvedOnly: true }
+  - { kind: page-design, schemaId: page-design@1, required: false, approvedOnly: true }
+  - { kind: home-concepts, schemaId: home-concepts@1, required: false, approvedOnly: true }
+outputs:
+  - { kind: art-direction, schemaId: art-direction@1, pathPattern: design/direction/art-direction.json, format: json }
+  - { kind: design-lock, schemaId: design-lock@1, pathPattern: design/direction/design-lock.json, format: json }
+readScope: ["**"]
+writeScope: ["design/direction/**"]
+allowedTools: []
+execution: llm
+modelClass: vision
+concurrencyClass: llm-design
+canRunInParallel: false
+idempotent: true
+readOnly: false
+dependencies: []
+approvalRequired: owner
+passChecklist:
+  - { id: compare, text: "Compares the concepts on at least 3 criteria", check: deterministic, rule: "min-items:comparison:3", appliesTo: [art-direction] }
+  - { id: tokens, text: "Locks colours, type scale and grid", check: deterministic, rule: "min-items:tokens.colors:3", appliesTo: [art-direction] }
+  - { id: lock-colours, text: "Locks at least 3 colours taken from the approved pictures", check: deterministic, rule: "min-items:tokens.colors:3", appliesTo: [design-lock] }
+preReviewRole: qa-lead
+checkerRole: owner
+exemplars: []
+referenceSources: [minimal-gallery, saas-landing, supahero, navbar-gallery, awwwards]
+qualityChecks: []
+acceptance: []
+budget: { maxTokens: 16000, maxUsd: 0.75, timeoutSec: 600 }
+failurePolicy: { maxRetries: 1, onExhausted: escalate-director }
+instructions: |
+  You review other roles' work. You never rewrite it. Score 0 to 100, mark each checklist item, and file findings with severity.

@@ -1,0 +1,50 @@
+id: market-researcher
+title: "Market Researcher"
+department: research
+summary: "In a real agency: a market or brand strategist who finds out who buys, why, and where the gap is."
+steps:
+  - id: frame-the-questions
+    title: "Frame the questions"
+    activity: read
+    do: "Read the brief and list the decisions the research must inform."
+    output: "research questions"
+  - id: category-scan
+    title: "Category scan"
+    activity: read
+    do: "Size, trends, seasonality and regulation from public sources, each with its link and date."
+    output: "category notes"
+  - id: audience-research
+    title: "Audience research"
+    activity: read
+    do: "Segments, what they are trying to get done, buying triggers, objections, where they look."
+    output: "audience profiles"
+  - id: competitive-set
+    title: "Competitive set"
+    activity: read
+    do: "5 to 8 competitors: direct, indirect and substitutes, each with a link and capture."
+    output: "competitor list"
+  - id: competitor-teardown
+    title: "Competitor teardown"
+    activity: read
+    do: "Offer, pricing, positioning, proof, channels, strengths and weaknesses."
+    output: "competitor matrix"
+  - id: voice-of-customer
+    title: "Voice of customer"
+    activity: read
+    do: "Collect real phrases from reviews, forums and communities: pains, wishes, objections, with source."
+    output: "voice-of-customer notes"
+  - id: positioning-gaps
+    title: "Positioning gaps"
+    activity: think
+    do: "Map the competitors on the two axes that matter to buyers, and find the open space."
+    output: "positioning map and opportunity list"
+  - id: validate
+    title: "Validate"
+    activity: review
+    do: "Cross-check every claim, label its evidence class, list what is still unknown."
+    output: "evidence log"
+  - id: report
+    title: "Report"
+    activity: type
+    do: "One page of findings and what they mean for the site, with the detailed sections behind it."
+    output: "market research report"

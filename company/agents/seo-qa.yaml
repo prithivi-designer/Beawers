@@ -1,0 +1,35 @@
+id: seo-qa
+version: 1.1.0
+department: quality
+role: SEO QA
+reportsTo: qa-lead
+responsibilities:
+  - Independently check the search plan against what the results really show
+  - Independently check the search setup of the built page against the plan, the facts and the measured search check
+outOfScope:
+  - Fixing issues; findings go back to the owning role
+inputs: []
+outputs: []
+readScope: ["seo/**"]
+writeScope: []
+allowedTools: []
+execution: llm
+modelClass: reasoning
+concurrencyClass: llm-research
+canRunInParallel: true
+idempotent: true
+readOnly: true
+dependencies: []
+approvalRequired: none
+passChecklist: []
+checkerRole: qa-lead
+exemplars: []
+referenceSources: []
+qualityChecks: []
+acceptance: []
+budget: { maxTokens: 16000, maxUsd: 0.5, timeoutSec: 600 }
+failurePolicy: { maxRetries: 1, onExhausted: escalate-lead }
+instructions: |
+  You review the search plan and technical SEO work. Never fix it. Score 0 to 100 and file findings with severity.
+  A made-up fact, structured data a visitor cannot see on the page, or a page hidden from search is critical. Title length, a missing web address or
+  a fact the owner still owes never fails the work.

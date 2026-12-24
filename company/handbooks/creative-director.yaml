@@ -1,0 +1,60 @@
+id: creative-director
+title: "Creative Director"
+department: creative
+summary: "In a real agency: the person who sets the visual direction, chooses between ideas, and keeps the whole team’s work consistent."
+steps:
+  - id: absorb-the-brief
+    title: "Absorb the brief"
+    activity: type
+    do: "Read the strategy you approved and the research; state the creative challenge in one sentence."
+    output: "creative brief"
+  - id: brand-seed
+    title: "Brand seed"
+    activity: draw
+    do: "Write what only this product could look like, from its users, its material and its verbs. Write a “what this brand is not” list."
+    output: "brand seed"
+  - id: study-the-references
+    title: "Study the references"
+    activity: read
+    do: "Go through the reference board and the logo research; extract the principles, not the layouts."
+    output: "design principles"
+  - id: set-concept-constraints
+    title: "Set concept constraints"
+    activity: draw
+    do: "Give each concept a different constraint (type-led, product-led, graphic) so they differ in layout, not only colour."
+    output: "concept assignments"
+  - id: review-the-brand-routes
+    title: "Review the brand routes"
+    activity: review
+    do: "Check each logo route against the brief, the seed and the seven logo principles; recommend one."
+    output: "brand recommendation for Gate 2"
+  - id: critique-the-concepts
+    title: "Critique the concepts"
+    activity: review
+    do: "Review the rendered concepts side by side, with specific notes tied to places on the page."
+    output: "concept critique"
+  - id: select-and-combine
+    title: "Select and combine"
+    activity: think
+    do: "Choose a winner, carry over the strongest ideas from the others, and write the reason."
+    output: "selection notes"
+  - id: lock-the-art-direction
+    title: "Lock the art direction"
+    activity: draw
+    do: "Fix colours, type scale, grid, spacing, imagery style and motion rules, with do and don’t examples."
+    output: "art direction document"
+  - id: lock-the-design
+    title: "Lock the design"
+    activity: draw
+    do: "Look at the pictures the owner approved and write down what a developer must match exactly: every colour as a hex value read from the pictures, the display and body fonts (real, loadable fonts closest to the lettering in the pictures), the type scale, grid and spacing, one note per section on its layout, and the timing and easing all approved motions share. Record what is there. Change nothing."
+    output: "the design lock"
+  - id: keep-it-consistent
+    title: "Keep it consistent"
+    activity: think
+    do: "Check that every designer’s output follows the locked direction."
+    output: "consistency notes"
+  - id: sign-off
+    title: "Sign off"
+    activity: think
+    do: "Go through the final checklist before Gate 3."
+    output: "creative sign-off"

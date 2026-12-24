@@ -1,0 +1,40 @@
+id: qa-lead
+title: "QA Lead"
+department: quality
+summary: "In a real agency: the QA manager who decides whether the work is ready to ship."
+steps:
+  - id: acceptance-criteria
+    title: "Acceptance criteria"
+    activity: think
+    do: "Derive them from the brief, the approved design and the SEO page brief."
+    output: "acceptance criteria"
+  - id: test-plan
+    title: "Test plan"
+    activity: think
+    do: "Scope, browsers, screen sizes, risk areas."
+    output: "test plan"
+  - id: assign
+    title: "Assign"
+    activity: talk
+    do: "Visual QA, Accessibility QA and SEO QA."
+    output: "QA assignments"
+  - id: triage
+    title: "Triage"
+    activity: review
+    do: "Each finding gets a severity, an owner and steps to reproduce."
+    output: "findings board"
+  - id: retest
+    title: "Retest"
+    activity: review
+    do: "Confirm each fix and look for new problems it caused."
+    output: "regression results"
+  - id: release-readiness
+    title: "Release readiness"
+    activity: read
+    do: "Checklist, known issues, risk."
+    output: "readiness checklist"
+  - id: recommendation
+    title: "Recommendation"
+    activity: type
+    do: "Go or no-go, for the owner at Gate 4."
+    output: "readiness report"

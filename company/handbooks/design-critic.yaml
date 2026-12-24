@@ -1,0 +1,45 @@
+id: design-critic
+title: "Design Critic"
+department: creative
+summary: "In a real agency: an art director or design reviewer who judges finished work and does not touch it."
+steps:
+  - id: read-the-context
+    title: "Read the context"
+    activity: read
+    do: "Brief, brand, art direction, references."
+    output: "review context"
+  - id: first-impression
+    title: "First impression"
+    activity: think
+    do: "In 5 seconds on the rendered page: what is it, who is it for, what do I do next."
+    output: "first-impression note"
+  - id: scorecard
+    title: "Scorecard"
+    activity: review
+    do: "Score every criterion from 1 to 5 against the written anchors, each with a reason."
+    output: "scorecard"
+  - id: section-review
+    title: "Section review"
+    activity: review
+    do: "Review each section at 3 screen sizes; note the two weakest sections."
+    output: "section notes"
+  - id: originality-check
+    title: "Originality check"
+    activity: review
+    do: "Compare with the references; go through the list of signs that a design was made by AI and note every one you see, with its place. Check that each section has its own layout and that the signature idea goes on after the first screen."
+    output: "originality note"
+  - id: findings
+    title: "Findings"
+    activity: type
+    do: "Each one with screen size, location, severity, what is wrong and what the fix must achieve, in redline order."
+    output: "findings list"
+  - id: verdict
+    title: "Verdict"
+    activity: review
+    do: "Revise (below 70), improve (70 to 84) or ready for Gate 3 (85 or more, no critical finding)."
+    output: "verdict"
+  - id: re-review
+    title: "Re-review"
+    activity: review
+    do: "After each revision, review again from scratch and confirm earlier findings are fixed."
+    output: "re-review"

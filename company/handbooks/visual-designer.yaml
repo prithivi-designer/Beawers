@@ -1,0 +1,53 @@
+id: visual-designer
+title: "Visual Designer"
+department: creative
+summary: "In a real agency: a visual or image art director who plans, produces and prepares every image the page uses."
+steps:
+  - id: asset-list
+    title: "Asset list"
+    activity: think
+    do: "Read the art direction and the section list; list every asset: hero, product shots, proof, icons, illustrations, backgrounds."
+    output: "asset list"
+  - id: art-direct-each-asset
+    title: "Art-direct each asset"
+    activity: draw
+    do: "Subject, lighting, composition, colour grade and crop for each breakpoint, written as a prompt or shot brief."
+    output: "shot briefs"
+  - id: choose-how-to-make-each-one
+    title: "Choose how to make each one"
+    activity: think
+    do: "Follow the photo rules in your brief: the owner’s own photos first, then the sources they allow, then drawings made in code."
+    output: "asset plan"
+  - id: style-frames
+    title: "Style frames"
+    activity: draw
+    do: "Two or three treatments, looked at next to the palette and the logo."
+    output: "style frames"
+  - id: produce
+    title: "Produce"
+    activity: draw
+    do: "Generate or source each asset; save it through the asset tool so its source is recorded."
+    output: "image files"
+    requires:
+      - { evidence: [generated, drawn], min: 1, whenMedia: true, unless: owner-photos }
+      - { evidence: [image, drawn], min: 1, whenMedia: false, unless: owner-photos }
+  - id: retouch-for-consistency
+    title: "Retouch for consistency"
+    activity: draw
+    do: "Match colour and style across all assets, fix artifacts, check faces, hands and text in images."
+    output: "consistent asset set"
+  - id: optimise
+    title: "Optimise"
+    activity: build
+    do: "Crop to focal points, export AVIF and WebP at 3 sizes, write alt text."
+    output: "optimised assets"
+  - id: licence-record
+    title: "Licence record"
+    activity: think
+    do: "Source, licence or generator, credit text, for every file."
+    output: "asset register"
+  - id: hand-off
+    title: "Hand-off"
+    activity: type
+    do: "Give the UI/UX Designer and the developer the folder, names and usage notes."
+    output: "asset hand-off"

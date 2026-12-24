@@ -1,0 +1,41 @@
+id: aeo-geo-specialist
+title: "AEO/GEO Specialist"
+department: search
+summary: "In a real agency: a specialist in being the answer that AI assistants and answer engines quote."
+steps:
+  - id: question-research
+    title: "Question research"
+    activity: read
+    do: "Find what buyers really ask: the questions shown with search results, forums, reviews and the owner’s own customers. Save the searches with beawers_save_search."
+    output: "question set"
+    requires: [{ evidence: [search], min: 3 }]
+  - id: entity-map
+    title: "Entity map"
+    activity: think
+    do: "The business, its products, place and people, with one spelling of the name, address and phone. List the public profiles that exist and those worth creating, and the facts only the owner can give."
+    output: "entity map"
+  - id: answer-blocks
+    title: "Answer blocks"
+    activity: draw
+    do: "Answer each question in the first sentence, in plain words, with facts from this business. Under 70 words, true when quoted alone. Do not write a page or a paragraph per wording."
+    output: "answer content"
+  - id: structured-data
+    title: "Structured data"
+    activity: build
+    do: "Say which schema.org type fits and which visible facts belong in it, for Technical SEO to build. FAQ rich results ended in Google in May 2026, so markup is never a reason to add an FAQ."
+    output: "JSON-LD"
+  - id: citation-readiness
+    title: "Citation readiness"
+    activity: read
+    do: "Check that each answer can be quoted: a clear fact, a source, a consistent name and address. If the business already has a website or mentions, ask a search engine or assistant five or six real questions (brand, category, use case) and record who is cited and what is wrong. No llms.txt promise: Google does not use it."
+    output: "citation checklist"
+  - id: test
+    title: "Test"
+    activity: think
+    do: "After launch: the same five or six questions in each assistant. Record the question, the assistant, whether the business appeared, who was cited and any wrong fact. Never invent a score."
+    output: "visibility log"
+  - id: improve
+    title: "Improve"
+    activity: think
+    do: "Every 30 days: repeat the same questions, fix wrong facts at their source, and fill the gaps."
+    output: "improvement notes"

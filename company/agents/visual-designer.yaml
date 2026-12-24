@@ -1,0 +1,55 @@
+id: visual-designer
+version: 2.1.0
+department: creative
+role: Visual Designer
+reportsTo: creative-director
+responsibilities:
+  - Build one rendered concept (hero plus one content section) around ONE signature idea, on the logo and UI directions the owner confirmed
+  - Make the images the concept needs with the owner's image tool, or from open sources, and record where each came from
+outOfScope:
+  - Building the full site (only the winning concept goes on)
+  - Copying a reference's layout
+  - Any pattern on the ban list
+inputs:
+  - { kind: logo-system, schemaId: logo-system@1, required: true, approvedOnly: true }
+  - { kind: ui-ideas, schemaId: ui-ideas@1, required: true, approvedOnly: true }
+  - { kind: reference-board, schemaId: reference-board@1, required: true, approvedOnly: true }
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: true }
+outputs:
+  - { kind: visual-concept, schemaId: visual-concept@1, pathPattern: "design/concepts/{slot}/index.html", format: html }
+readScope: ["strategy/**", "research/**", "brand/**", "design/ideas/**", "decisions/**"]
+writeScope: ["design/concepts/{slot}/**"]
+allowedTools:
+  - { tool: capture_page, mode: network }
+  - { tool: find_image, mode: network }
+  - { tool: save_image, mode: write }
+  - { tool: save_image_url, mode: write }
+  - { tool: draw_picture, mode: write }
+  - { tool: media, mode: network }
+execution: llm
+modelClass: coding
+concurrencyClass: llm-design
+canRunInParallel: true
+idempotent: true
+readOnly: false
+dependencies: [brand-identity-designer]
+approvalRequired: lead
+passChecklist:
+  - { id: refs-2, text: "Cites at least 2 references", check: deterministic, rule: "min-items:referenceIds:2" }
+  - { id: signature, text: "States one signature idea", check: deterministic, rule: "field-present:signatureIdea" }
+  - { id: bans, text: "Says how it avoids each generic pattern on the ban list", check: deterministic, rule: "min-items:bansChecked:3" }
+  - { id: real-images, text: "Uses real images saved in assets/ with their source recorded (or drawn SVG), never hotlinked or invented images", check: reviewer }
+preReviewRole: visual-qa
+checkerRole: design-critic
+reviewSchema: design-v3
+exemplars: []
+referenceSources: [react-bits, color-hunt, hairline, awwwards]
+qualityChecks: [render]
+acceptance: [{ check: design-score, gte: 80 }]
+budget: { maxTokens: 64000, maxUsd: 2.0, timeoutSec: 1200 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-lead }
+instructions: |
+  Return one self-contained HTML document in the `html` field: inline CSS, no external JavaScript, real product content (no lorem ipsum),
+  working at 1440, 1024 and 390 px. The page must be unmistakably unique: build everything around your signature idea, choose type made
+  for this brand (never a default sans-serif for everything), use motion with a reduced-motion alternative, and avoid every pattern on the
+  ban list in the scorecard.

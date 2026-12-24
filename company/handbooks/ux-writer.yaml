@@ -1,0 +1,55 @@
+id: ux-writer
+title: "UX Writer"
+department: creative
+summary: "In a real agency: a UX copywriter who writes the words for the real layout, in the brand’s voice."
+steps:
+  - id: read-the-inputs
+    title: "Read the inputs"
+    activity: read
+    do: "Brief, audience, voice, the search plan (what to cover) and the answer sheet (the facts, who confirmed each, and the short answers)."
+    output: "copy brief"
+  - id: voice-and-tone
+    title: "Voice and tone"
+    activity: think
+    do: "Three or four words for the voice, with do and don’t examples."
+    output: "voice guide"
+  - id: message-hierarchy
+    title: "Message hierarchy"
+    activity: think
+    do: "The promise, the proof, the answers to objections, the call to action."
+    output: "messaging framework"
+  - id: slot-map
+    title: "Slot map"
+    activity: think
+    do: "Count the content slots in the wireframes and set a character limit for each."
+    output: "slot map"
+  - id: headline-options
+    title: "Headline options"
+    activity: type
+    do: "Write 3 to 5 headlines, choose one, say why."
+    output: "headline choice"
+  - id: write-the-sections
+    title: "Write the sections"
+    activity: type
+    do: "Benefits, not features; specifics, not adjectives; every claim has a source or an owner confirmation."
+    output: "copy deck v1"
+  - id: microcopy
+    title: "Microcopy"
+    activity: type
+    do: "Buttons, form labels, errors, empty states, link text, meta title and description."
+    output: "microcopy sheet"
+  - id: voice-and-fact-check
+    title: "Voice and fact check"
+    activity: review
+    do: "Remove stock AI phrases (unlock, seamless, elevate); check every fact."
+    output: "copy deck v2"
+  - id: fit-check
+    title: "Fit check"
+    activity: review
+    do: "Read the copy on the rendered page; fix overflow and padding."
+    output: "final copy deck"
+  - id: hand-off
+    title: "Hand-off"
+    activity: type
+    do: "Copy keyed to slots, plus alt text suggestions."
+    output: "copy hand-off"

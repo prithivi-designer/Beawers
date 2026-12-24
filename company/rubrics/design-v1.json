@@ -1,0 +1,18 @@
+{
+  "id": "design-v1",
+  "scale": "Each criterion is scored 1 to 5; the engine maps the weighted mean to 100 (5 = 100).",
+  "releaseRule": { "revise": 70, "eligible": 85, "criticalFails": true },
+  "redlineOrder": ["spacing", "colour", "icons", "copy", "type", "layout", "details", "visuals", "motion"],
+  "credit": "Redline order adapted from unslop by Damir Sokolovsky (CC BY 4.0), https://github.com/heydamir/unslop",
+  "criteria": [
+    { "id": "originality", "name": "Visual originality", "weight": 0.20, "anchors": { "1": "Stock template; could be any competitor", "3": "Some own choices, familiar patterns dominate", "5": "A recognisable direction that could not be swapped onto a competitor; no stock template patterns" } },
+    { "id": "typography", "name": "Typography and hierarchy", "weight": 0.15, "anchors": { "1": "No clear scale; many competing levels", "3": "Readable, but hierarchy needs effort to scan", "5": "Clear scale, three or fewer levels per section, scan path obvious in 3 s" } },
+    { "id": "layout", "name": "Layout and composition", "weight": 0.15, "anchors": { "1": "Grid breaks; cramped or empty areas", "3": "Holds on desktop, weaker at other sizes", "5": "Grid holds at all breakpoints, balanced columns, deliberate whitespace" } },
+    { "id": "storytelling", "name": "Product storytelling and imagery", "weight": 0.15, "anchors": { "1": "Product only described; decorative images", "3": "Product shown, but images do not explain", "5": "The product is shown working, not described; images explain" } },
+    { "id": "brand", "name": "Brand consistency", "weight": 0.10, "anchors": { "1": "Ignores the approved brand", "3": "Palette right, voice or type off", "5": "Tokens, logo and voice match the approved Gate 2 brand" } },
+    { "id": "responsive", "name": "Responsive quality", "weight": 0.10, "anchors": { "1": "Mobile broken or overflowing", "3": "Mobile is a collapsed desktop", "5": "Mobile is designed, not collapsed" } },
+    { "id": "interaction", "name": "Interaction and motion", "weight": 0.05, "anchors": { "1": "No visible states", "3": "Some states, inconsistent", "5": "Purposeful states for every interactive element" } },
+    { "id": "accessibility", "name": "Accessibility", "weight": 0.05, "anchors": { "1": "Axe serious issues, no focus styles", "3": "Minor issues", "5": "No axe serious issues, visible focus, AA contrast" } },
+    { "id": "content", "name": "Content presentation", "weight": 0.05, "anchors": { "1": "Walls of text, overflowing slots", "3": "Readable but uneven", "5": "Copy fits its slots, scannable, no walls of text" } }
+  ]
+}

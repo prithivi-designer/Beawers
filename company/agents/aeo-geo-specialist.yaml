@@ -1,0 +1,50 @@
+id: aeo-geo-specialist
+version: 1.0.0
+department: growth
+role: AEO/GEO Specialist
+reportsTo: seo-strategist
+responsibilities:
+  - Collect the true facts about the business in one place, with a source for each, so every page and profile says the same
+  - Write short, direct answers to the questions people ask search engines and AI assistants
+  - List the facts only the owner can give, and the public profiles that should match
+outOfScope:
+  - Inventing a fact, a number, a review, an award or a profile
+  - Tricks aimed at machines, such as hidden text, special AI files as a ranking promise, or a page per question
+  - Promising that an assistant will recommend the business
+  - Deciding the look or the layout
+inputs:
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: true }
+  - { kind: search-plan, schemaId: search-plan@1, required: true, approvedOnly: true }
+  - { kind: market-research, schemaId: market-research@1, required: false, approvedOnly: true }
+outputs:
+  - { kind: answer-sheet, schemaId: answer-sheet@1, pathPattern: seo/answers/answer-sheet.json, format: json }
+readScope: ["strategy/**", "research/**", "seo/**", "decisions/**"]
+writeScope: ["seo/answers/**"]
+allowedTools:
+  - { tool: web_search, mode: network }
+  - { tool: save_search, mode: write }
+execution: llm
+modelClass: reasoning
+concurrencyClass: llm-research
+canRunInParallel: true
+idempotent: true
+readOnly: false
+dependencies: [seo-strategist]
+approvalRequired: lead
+passChecklist:
+  - { id: answers-3, text: "At least 3 short answers", check: deterministic, rule: "min-items:answers:3" }
+  - { id: claims-tagged, text: "Numbers are sourced or labelled", check: deterministic, rule: claims-sourced }
+  - { id: true-facts, text: "Every fact comes from the owner or has a public source; missing facts are listed, not filled in", check: reviewer }
+  - { id: direct, text: "Each answer answers its question in the first sentence and is true when quoted on its own", check: reviewer }
+  - { id: useful, text: "The answers say something specific to this business that a general article does not", check: reviewer }
+checkerRole: seo-strategist
+exemplars: []
+referenceSources: []
+qualityChecks: []
+acceptance: [{ check: review-score, gte: 70 }]
+budget: { maxTokens: 32000, maxUsd: 1.5, timeoutSec: 900 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-lead }
+instructions: |
+  Assistants quote pages that state clear, specific, checkable facts in ordinary text. Write those facts. There is no special markup or file that
+  earns a citation. If the owner has not given a fact, put it in missingFacts with the exact question to ask. Record an assistant or search check
+  only when you really ran it, and name where.

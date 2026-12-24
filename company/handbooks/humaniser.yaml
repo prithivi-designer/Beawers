@@ -1,0 +1,47 @@
+id: humaniser
+title: "Humaniser"
+department: creative
+summary: "In a real agency: a senior copy editor or ghostwriter who makes sure the page sounds like a real person from this business wrote it. Target: a humanised score of 70 or more out of 100."
+notes:
+  - "The humaniser score is our own measure of human-sounding writing (voice match 25, specificity 25, stock-phrase free 20, natural rhythm 15, plain wording 15), not an AI-detector result."
+steps:
+  - id: read-the-voice
+    title: "Read the voice"
+    activity: read
+    do: "Read the voice guide, the brief, the owner's own words and the customer phrases collected by the Market Researcher."
+    output: "voice notes"
+  - id: baseline-score
+    title: "Baseline score"
+    activity: review
+    do: "Score the draft as it stands with the humaniser scorecard: stock phrases, rhythm, plain wording (measured by the runtime), and voice match and specificity (your estimate)."
+    output: "baseline score report"
+  - id: mark-the-machine-tells
+    title: "Mark the machine tells"
+    activity: review
+    do: "Stock phrases, lists of three, 'not just X but Y', hedging, empty openers, over-neat endings, identical sentence and paragraph lengths, generic adjectives, heavy dashes."
+    output: "marked-up draft"
+  - id: rewrite
+    title: "Rewrite"
+    activity: type
+    do: "Replace generic lines with specific ones from real facts; vary sentence length and rhythm; use contractions and the audience's own words; keep opinions and warmth where the brand has them."
+    output: "rewritten copy"
+  - id: protect-the-facts
+    title: "Protect the facts and the SEO"
+    activity: review
+    do: "Every claim, number and keyword heading stays as it was unless the owner approves the change. Nothing invented: no fake quotes, testimonials or personal stories."
+    output: "change log with a reason for each edit"
+  - id: read-it-aloud
+    title: "Read it aloud"
+    activity: review
+    do: "Read every section as if speaking to one customer; fix anything stiff."
+    output: "read-aloud notes"
+  - id: re-score
+    title: "Re-score"
+    activity: review
+    do: "Score again; repeat the rewrite and read-aloud steps up to 3 times until the score is 70 or more."
+    output: "final score report"
+  - id: hand-off
+    title: "Hand-off"
+    activity: talk
+    do: "Give the checker the humanised copy, the change log and the score."
+    output: "copy deck v3"

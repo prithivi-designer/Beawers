@@ -1,0 +1,37 @@
+{
+  "name": "beawers",
+  "version": "2.0.0-m1",
+  "private": true,
+  "description": "Beawers 2.0 local agency runtime (beawersd) and MCP adapter",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "beawersd": "bin/beawersd.ts",
+    "beawers-mcp": "bin/beawers-mcp.ts",
+    "beawers": "bin/beawers.ts"
+  },
+  "scripts": {
+    "daemon": "node bin/beawersd.ts",
+    "mcp": "node bin/beawers-mcp.ts",
+    "cli": "node bin/beawers.ts",
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

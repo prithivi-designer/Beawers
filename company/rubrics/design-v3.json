@@ -1,0 +1,170 @@
+{
+  "id": "design-v3",
+  "scale": "Each criterion is scored 1 to 5; the engine maps the weighted mean to 100 (5 = 100).",
+  "releaseRule": {
+    "revise": 70,
+    "eligible": 88,
+    "criticalFails": true
+  },
+  "redlineOrder": [
+    "spacing",
+    "colour",
+    "icons",
+    "copy",
+    "type",
+    "layout",
+    "details",
+    "visuals",
+    "motion"
+  ],
+  "credit": "Redline order adapted from unslop by Damir Sokolovsky (CC BY 4.0), https://github.com/heydamir/unslop",
+  "principle": "Every site must be 100% unique, at the level of the best sites on Awwwards, and must never follow a generic UI style. The page must also match the approved direction and boards the owner chose; a page that drifts from them into a generic look is a critical originality finding, whatever its craft.",
+  "banList": [
+    "A centred headline over a row of three equal feature cards",
+    "A logo cloud or a row of anonymous 'trusted by' marks used as filler",
+    "Gradient blob, aurora or mesh-gradient backgrounds",
+    "Glassmorphism cards stacked on a blurred background",
+    "Stock illustrations or stock 3D shapes as the hero visual",
+    "One default sans-serif (Inter, Roboto, Arial, system-ui) for everything",
+    "Emoji or generic icon sets used as feature illustrations",
+    "The same heading, subheading, grid rhythm repeated in every section",
+    "A purple-to-blue gradient accent as the brand colour",
+    "A template layout that could be swapped onto a competitor without anyone noticing"
+  ],
+  "criteria": [
+    {
+      "id": "originality",
+      "name": "Visual originality",
+      "weight": 0.18,
+      "anchors": {
+        "1": "Stock template; matches the ban list",
+        "3": "Some own choices; familiar patterns dominate",
+        "5": "Could not be swapped onto a competitor; nothing from the ban list; looks like nothing in the references"
+      }
+    },
+    {
+      "id": "signature",
+      "name": "Signature idea",
+      "weight": 0.14,
+      "anchors": {
+        "1": "No central idea",
+        "3": "An idea in the hero only",
+        "5": "One distinctive idea runs through layout, type, motion and content, and is obvious in 5 seconds"
+      }
+    },
+    {
+      "id": "sections",
+      "name": "Section variety and rhythm",
+      "weight": 0.1,
+      "anchors": {
+        "1": "The same heading and grid in most sections",
+        "3": "Layouts vary, but several sections are interchangeable",
+        "5": "Every section has its own layout made for its content, neighbours never look alike, and the page still reads as one"
+      }
+    },
+    {
+      "id": "motion",
+      "name": "Motion and depth",
+      "weight": 0.08,
+      "anchors": {
+        "1": "Decorative fade-ins everywhere, motion that gets in the way, or approved motion missing",
+        "3": "Approved motion is there but rough or without a clear job",
+        "5": "Each motion or 3D scene explains something, feels smooth on desktop and phone, and has a good still version. A page approved without motion is judged on whether stillness suits it"
+      }
+    },
+    {
+      "id": "craft",
+      "name": "Craft and detail",
+      "weight": 0.08,
+      "anchors": {
+        "1": "Default type, rough details",
+        "3": "Chosen type, uneven finish",
+        "5": "Type pairing made for this brand, polished details and states everywhere"
+      }
+    },
+    {
+      "id": "typography",
+      "name": "Typography and hierarchy",
+      "weight": 0.09,
+      "anchors": {
+        "1": "No clear scale",
+        "3": "Readable; hierarchy takes effort",
+        "5": "Clear scale, few levels per section, scan path obvious in 3 s"
+      }
+    },
+    {
+      "id": "layout",
+      "name": "Layout and composition",
+      "weight": 0.08,
+      "anchors": {
+        "1": "Grid breaks; cramped or empty areas",
+        "3": "Holds on desktop, weaker elsewhere",
+        "5": "Grid holds at all breakpoints, deliberate whitespace, composition with tension"
+      }
+    },
+    {
+      "id": "storytelling",
+      "name": "Product storytelling and imagery",
+      "weight": 0.09,
+      "anchors": {
+        "1": "Product only described",
+        "3": "Product shown; images do not explain",
+        "5": "The product is shown working; the images explain and belong to this brand"
+      }
+    },
+    {
+      "id": "brand",
+      "name": "Brand consistency",
+      "weight": 0.06,
+      "anchors": {
+        "1": "Ignores the confirmed logo and direction",
+        "3": "Palette right; voice or type off",
+        "5": "Tokens, logo and voice match the directions the owner confirmed"
+      }
+    },
+    {
+      "id": "responsive",
+      "name": "Responsive quality",
+      "weight": 0.05,
+      "anchors": {
+        "1": "Mobile broken",
+        "3": "Mobile is a collapsed desktop",
+        "5": "Mobile is designed, not collapsed"
+      }
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "weight": 0.03,
+      "anchors": {
+        "1": "Axe serious issues",
+        "3": "Minor issues",
+        "5": "No axe serious issues, visible focus, AA contrast"
+      }
+    },
+    {
+      "id": "content",
+      "name": "Content presentation",
+      "weight": 0.02,
+      "anchors": {
+        "1": "Walls of text",
+        "3": "Readable but uneven",
+        "5": "Copy fits its slots, scannable, sounds human"
+      }
+    }
+  ],
+  "aiTells": [
+    "A small spaced capital label above most headings",
+    "Decorative 01, 02, 03 numbering on things that are not steps",
+    "A cream background with a high-contrast serif and a terracotta or forest green accent that the brand did not ask for",
+    "A bento grid or rows of equal rounded cards as the default way to show anything",
+    "A pill badge above the main headline",
+    "One word of the headline in italics, a gradient or another colour",
+    "Every section fades and slides up as it enters the screen",
+    "A scrolling strip of words or logos used as filler",
+    "Invented dashboards, reviews, numbers or people",
+    "Generated photos shown as the real product, place or team",
+    "A 3D object, blob or particle field that has nothing to do with the product",
+    "Headlines made of short paired fragments, such as 'No fuss. Just cake.'"
+  ]
+}

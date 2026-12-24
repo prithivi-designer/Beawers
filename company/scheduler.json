@@ -1,0 +1,19 @@
+{
+  "limits": {
+    "llm-research": 3,
+    "llm-design": 2,
+    "llm-code": 2,
+    "browser": 2,
+    "cpu": "cores-2",
+    "network-crawl": 1
+  },
+  "projectMaxRunning": 5,
+  "heartbeatSec": 10,
+  "missedHeartbeats": 3,
+  "backoffSec": [30, 120, 480],
+  "budgetWarnAt": 0.8,
+  "defaultProjectBudgetUsd": null,
+  "allowSameChatReviews": true,
+  "designReviewNeedsSeparateSession": true,
+  "maxFixes": 1
+}

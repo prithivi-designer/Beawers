@@ -1,0 +1,50 @@
+id: ux-writer
+version: 1.1.0
+department: creative
+role: UX Writer
+reportsTo: creative-director
+responsibilities:
+  - Write the page copy for the real layout sections, in the brand's voice, with a source for every fact
+  - "Write the microcopy: buttons, form labels, errors, meta title and description"
+outOfScope:
+  - Inventing quotes, testimonials, prices or facts the owner has not confirmed
+  - Stock AI phrasing
+inputs:
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: true }
+  - { kind: synthesis, schemaId: synthesis@1, required: true, approvedOnly: true }
+  - { kind: keyword-clusters, schemaId: keyword-clusters@1, required: false, approvedOnly: true }
+  - { kind: search-plan, schemaId: search-plan@1, required: false, approvedOnly: true }
+  - { kind: answer-sheet, schemaId: answer-sheet@1, required: false, approvedOnly: true }
+  - { kind: logo-system, schemaId: logo-system@1, required: false, approvedOnly: true }
+  - { kind: ui-ideas, schemaId: ui-ideas@1, required: false, approvedOnly: true }
+  - { kind: logo-sheet, schemaId: logo-sheet@1, required: false, approvedOnly: true }
+outputs:
+  - { kind: copy-deck, schemaId: copy-deck@1, pathPattern: content/copy/copy-deck.json, format: json }
+readScope: ["strategy/**", "research/**", "seo/**", "brand/**", "design/ideas/**", "decisions/**"]
+writeScope: ["content/copy/**"]
+allowedTools: []
+execution: llm
+modelClass: writing
+concurrencyClass: llm-design
+canRunInParallel: true
+idempotent: true
+readOnly: false
+dependencies: [project-director]
+approvalRequired: lead
+passChecklist:
+  - { id: sections, text: "At least 3 sections of copy", check: deterministic, rule: "min-items:sections:3" }
+  - { id: meta, text: "A meta title and description", check: deterministic, rule: "field-present:meta.title" }
+  - { id: facts, text: "Every fact is in the brief or the research; nothing invented", check: reviewer }
+  - { id: intent, text: "The copy covers what the search plan says the page must cover, and answers its main questions in plain text", check: reviewer }
+  - { id: natural, text: "The headline works for a visitor who never searched; no phrase is repeated for search engines", check: reviewer }
+checkerRole: seo-strategist
+exemplars: []
+referenceSources: []
+qualityChecks: []
+acceptance: [{ check: review-score, gte: 70 }]
+budget: { maxTokens: 32000, maxUsd: 1.5, timeoutSec: 900 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-lead }
+instructions: |
+  Write for one customer, in plain specific words. Use the owner's own phrases and the customers' words from the research. Benefits, not features.
+  Use the search plan for what to cover and the answer sheet for the facts and short answers. The main headline or the line under it says what is
+  offered in the words people search for. A fact listed as missing stays out of the copy; never write a placeholder in its place.

@@ -1,0 +1,73 @@
+id: brand-identity-designer
+title: "Brand Identity Designer"
+department: creative
+summary: "A professional logo designer follows a structured process to turn a brand idea into a meaningful, recognisable visual identity. This is your process, with its tools added."
+notes:
+  - "The seven principles every logo is judged against: simplicity, memorability, scalability, relevance, versatility, timelessness and distinctiveness. The final logo is always clean, editable vector artwork; pictures from an image tool are for exploration only."
+steps:
+  - id: brand-discovery-and-brief
+    title: "Brand discovery and brief"
+    activity: type
+    do: "Brand name and industry; mission, vision and values; target audience; brand personality; competitor analysis; logo usage requirements."
+    output: "creative brief"
+  - id: research-and-visual-exploration
+    title: "Research and visual exploration"
+    activity: read
+    do: "Competitor logo analysis, industry visual trends, symbol and metaphor research, cultural references, visual differentiation, design inspiration (captured from Logo System, LogoMoose, LogoBook and Color Hunt)."
+    output: "research and mood board"
+    requires:
+      - { evidence: [capture], min: 4, from: references }
+  - id: concept-development
+    title: "Concept development"
+    activity: draw
+    do: "Abstract symbols, lettermarks and monograms, geometric concepts, negative-space concepts, symbolic representations, wordmarks."
+    output: "3 to 5 distinct logo concepts"
+  - id: sketching-and-ideation
+    title: "Sketching and ideation"
+    activity: draw
+    do: "Rough shape experiments, symbol variations, silhouette exploration, letter and shape combinations. AI images, from your media tool, are for exploration only."
+    output: "selected rough sketches"
+    requires:
+      - { evidence: [generated], min: 3, whenMedia: true }
+      - { evidence: [logo], min: 3, whenMedia: false }
+  - id: logo-concept-sheet
+    title: "Logo concept sheet"
+    activity: draw
+    do: "Make ONE picture: a clean sheet with 6 to 9 different logo concepts in an even grid on a plain background, one concept per cell, no numbers and no captions (Beawers adds the numbers). Draw it as SVG with beawers_draw_picture, size sheet; or generate it with your image tool and save it with beawers_save_image_url. Each concept starts from a different idea: a symbol, a letter shape, negative space, a wordmark with one changed letter, a mark built from the product itself. When you draw, build shapes on a grid with few points and even stroke weights, redraw letters as paths instead of only typing them in a font, and use one or two colours. No swooshes, globes, generic sparkles or initials in a circle. Look at the picture and fix uneven cells, concepts that repeat, clumsy curves and misspelled names. On a later round, follow the owner's words: develop the concepts they liked and drop the ones they did not."
+    output: "one saved sheet of logo concepts"
+    requires:
+      - { evidence: [generated, drawn], min: 1 }
+  - id: digital-construction
+    title: "Digital construction"
+    activity: draw
+    do: "Refined vector on a grid and geometry system, proportions and alignment, curve refinement, optical corrections, consistent stroke weight."
+    output: "refined vector logo"
+    requires:
+      - { evidence: [logo], min: 1 }
+  - id: typography-selection
+    title: "Typography selection"
+    activity: draw
+    do: "Typeface choice, kerning and tracking, letterform customisation, wordmark proportions, symbol and wordmark alignment."
+    output: "complete logo lockup"
+  - id: colour-exploration
+    title: "Colour exploration"
+    activity: draw
+    do: "Monochrome version, primary and secondary colours, light and dark variations, accessibility and contrast."
+    output: "final colour palette"
+  - id: refinement-and-validation
+    title: "Refinement and validation"
+    activity: review
+    do: "Small-size readability, favicon and app icon, black-and-white reproduction, light and dark backgrounds, print and digital applications, distinctiveness and memorability."
+    output: "validated final logo"
+  - id: brand-presentation
+    title: "Brand presentation"
+    activity: think
+    do: "Primary, secondary and symbol-only logos, horizontal and vertical variations, typography and colour guidelines, brand mockups and applications."
+    output: "logo presentation deck"
+  - id: final-delivery
+    title: "Final delivery"
+    activity: build
+    do: "SVG, PDF, EPS, transparent PNG, JPG, colour codes, typography specifications."
+    output: "complete logo asset package"
+    requires:
+      - { evidence: [logo], min: 2 }

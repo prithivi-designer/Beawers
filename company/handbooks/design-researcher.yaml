@@ -1,0 +1,48 @@
+id: design-researcher
+title: "Design Researcher"
+department: creative
+summary: "In a real agency: a design researcher who builds the reference board the designers work from."
+steps:
+  - id: plan-the-search
+    title: "Plan the search"
+    activity: think
+    do: "Read the creative brief. Write down what this kind of business usually looks like online, and what to look for instead: how the best sites open, tell their story, move, show the product and work on a phone."
+    output: "search plan"
+  - id: source
+    title: "Source"
+    activity: read
+    do: "Use the owner’s links first, then the newest entries of the award galleries in the Beawers reference library, then a web search for the best recent sites for this kind of concept, inside and outside the category. Look for sites launched or redesigned in the last 18 months; an older site needs a reason."
+    output: "sources list"
+  - id: long-list
+    title: "Long list"
+    activity: read
+    do: "Collect 10 to 15 candidates, each with its link, where you found it and when it was launched. Leave out sites that look like everything else."
+    output: "long list"
+  - id: capture
+    title: "Capture"
+    activity: build
+    do: "Capture the gallery pages you picked from with beawers_capture_page. Then open the best candidates themselves with beawers_study_site, which scrolls each live site on desktop and phone and measures what moves. Look at the pictures; describe nothing from memory. If a site cannot be opened, take another one."
+    output: "reference captures"
+    requires:
+      - { evidence: [capture], min: 2, from: references }
+      - { evidence: [study], min: 5 }
+  - id: analyse-each-one
+    title: "Analyse each one"
+    activity: read
+    do: "For each site: how it opens, how every section differs from the one before, type, colour, imagery, what moves and what that motion explains, whether it uses 3D and why, and how the phone version differs. Say what works for this audience and what to avoid."
+    output: "annotated notes per reference"
+  - id: shortlist
+    title: "Shortlist"
+    activity: think
+    do: "6 to 10 that differ from each other, at least 1 from outside the category, no more than 2 competitors, never one source copied."
+    output: "shortlist"
+  - id: patterns
+    title: "Patterns"
+    activity: think
+    do: "Three lists: overused (what you saw again and again, so it already looks old or AI-made), fresh (ideas that work and few sites use yet), and the space nobody in this category has taken."
+    output: "overused, fresh and open space"
+  - id: mood-board-and-hand-off
+    title: "Mood board and hand-off"
+    activity: draw
+    do: "Give each designer the references that apply to their job."
+    output: "mood board and references per role"

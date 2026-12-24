@@ -1,0 +1,46 @@
+id: seo-strategist
+title: "SEO Strategist"
+department: search
+summary: "In a real agency: the head of SEO, who decides what the page should rank for and how."
+steps:
+  - id: goals-for-search
+    title: "Goals for search"
+    activity: think
+    do: "Read the brief and the research; decide what organic search must deliver."
+    output: "search brief"
+  - id: search-landscape
+    title: "Search landscape"
+    activity: read
+    do: "Search the two or three best candidate phrases in the customers’ country and save the results. Note who ranks, what type of page it is, what the searcher wants and what those pages leave unanswered."
+    output: "SERP notes"
+    requires: [{ evidence: [search], min: 2 }]
+  - id: choose-targets
+    title: "Choose targets"
+    activity: think
+    do: "One page, one main phrase, one intent. Choose a phrase this business can honestly answer better than what ranks now, plus a few close variants."
+    output: "keyword targets"
+  - id: seo-page-brief
+    title: "SEO page brief"
+    activity: type
+    do: "Title, description and an H1 that works as a headline, the questions the page answers, and other pages only when they have content of their own."
+    output: "SEO page brief"
+  - id: content-requirements
+    title: "Content requirements"
+    activity: think
+    do: "What the page must cover to be more useful than the pages that rank: proof, first-hand detail, local facts. Say what, not how it looks."
+    output: "content requirements"
+  - id: review-the-draft
+    title: "Review the draft"
+    activity: review
+    do: "Check the copy and structure against the brief and the intent."
+    output: "SEO review"
+  - id: launch-plan
+    title: "Launch plan"
+    activity: type
+    do: "Indexing, sitemap, Search Console, analytics, redirects, canonical."
+    output: "launch checklist"
+  - id: after-launch
+    title: "After launch"
+    activity: think
+    do: "Review Search Console clicks, positions and its AI report, and Bing’s AI Performance report; rank the next improvements."
+    output: "growth backlog"

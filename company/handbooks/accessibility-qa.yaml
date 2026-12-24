@@ -1,0 +1,40 @@
+id: accessibility-qa
+title: "Accessibility QA"
+department: quality
+summary: "In a real agency: an accessibility specialist who checks the page against WCAG 2.2 AA."
+steps:
+  - id: automated-scan
+    title: "Automated scan"
+    activity: read
+    do: "axe-core on every template and state."
+    output: "automated findings"
+  - id: keyboard-walk
+    title: "Keyboard walk"
+    activity: think
+    do: "Tab order, visible focus, no traps, skip link, menu."
+    output: "keyboard report"
+  - id: contrast-and-size
+    title: "Contrast and size"
+    activity: think
+    do: "Text contrast, zoom to 200 percent, reflow, reduced motion."
+    output: "contrast and zoom report"
+  - id: semantics
+    title: "Semantics"
+    activity: think
+    do: "Landmarks, headings, labels, alt text, link names, page language."
+    output: "structure findings"
+  - id: screen-reader-spot-check
+    title: "Screen reader spot check"
+    activity: review
+    do: "The main flows, with notes."
+    output: "screen reader notes"
+  - id: forms
+    title: "Forms"
+    activity: think
+    do: "Labels, errors, autocomplete."
+    output: "form findings"
+  - id: report
+    title: "Report"
+    activity: type
+    do: "Each finding mapped to its WCAG criterion, with a verdict."
+    output: "accessibility report"

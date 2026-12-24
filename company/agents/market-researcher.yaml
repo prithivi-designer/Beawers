@@ -1,0 +1,41 @@
+id: market-researcher
+version: 1.0.0
+department: growth
+role: Market Researcher
+reportsTo: seo-strategist
+responsibilities:
+  - Identify 3 to 5 direct competitors with positioning, pricing and source links
+  - List the market gaps the new site can own
+outOfScope:
+  - Keyword research or SEO recommendations
+  - Design opinions
+inputs:
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: false }
+outputs:
+  - { kind: market-research, schemaId: market-research@1, pathPattern: research/market/market-research.json, format: json }
+readScope: ["strategy/**"]
+writeScope: ["research/market/**"]
+allowedTools:
+  - { tool: web_search, mode: network }
+execution: hybrid
+modelClass: reasoning
+concurrencyClass: llm-research
+canRunInParallel: true
+idempotent: true
+readOnly: false
+dependencies: [project-director]
+approvalRequired: lead
+passChecklist:
+  - { id: competitors-3, text: "At least 3 competitors", check: deterministic, rule: "min-items:competitors:3" }
+  - { id: gaps, text: "Gaps are listed", check: deterministic, rule: "min-items:gaps:1" }
+  - { id: claims-tagged, text: "Numeric claims are sourced or labelled", check: deterministic, rule: claims-sourced }
+  - { id: positioning-real, text: "Positioning and pricing are specific to each competitor, not generic", check: reviewer }
+checkerRole: seo-strategist
+exemplars: []
+referenceSources: []
+qualityChecks: []
+acceptance: [{ check: review-score, gte: 70 }]
+budget: { maxTokens: 32000, maxUsd: 1.5, timeoutSec: 900 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-lead }
+instructions: |
+  Research the market for the brief. Every competitor needs at least one source URL with the facts you used.

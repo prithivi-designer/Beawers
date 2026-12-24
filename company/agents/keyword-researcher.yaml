@@ -1,0 +1,42 @@
+id: keyword-researcher
+version: 1.1.0
+department: growth
+role: Keyword Researcher
+reportsTo: seo-strategist
+responsibilities:
+  - Group search demand into intent-labelled keyword clusters
+  - Note gaps where competitors rank and the site has no answer
+outOfScope:
+  - Inventing search volume (volume and volumeSource stay null unless a search data tool gave the number)
+inputs:
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: false }
+outputs:
+  - { kind: keyword-clusters, schemaId: keyword-clusters@1, pathPattern: seo/keywords/keyword-clusters.json, format: json }
+readScope: ["strategy/**"]
+writeScope: ["seo/keywords/**"]
+allowedTools:
+  - { tool: web_search, mode: network }
+  - { tool: save_search, mode: write }
+execution: hybrid
+modelClass: reasoning
+concurrencyClass: llm-research
+canRunInParallel: true
+idempotent: true
+readOnly: false
+dependencies: [project-director]
+approvalRequired: lead
+passChecklist:
+  - { id: clusters-3, text: "At least 3 clusters", check: deterministic, rule: "min-items:clusters:3" }
+  - { id: claims-tagged, text: "Numbers are sourced or labelled", check: deterministic, rule: claims-sourced }
+  - { id: intent-fit, text: "Each cluster's intent label matches what a searcher wants, as the saved results show", check: reviewer }
+  - { id: one-page-each, text: "Phrases that need the same page are in one cluster; no page is planned for a mere change of wording", check: reviewer }
+checkerRole: seo-strategist
+exemplars: []
+referenceSources: []
+qualityChecks: []
+acceptance: [{ check: review-score, gte: 70 }]
+budget: { maxTokens: 32000, maxUsd: 1.5, timeoutSec: 900 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-lead }
+instructions: |
+  Cluster the search demand for the brief. Work from searches you really ran, in the countries the
+  customers are in, and save them. Never state a search volume you did not measure; "demand unknown" is a good answer.

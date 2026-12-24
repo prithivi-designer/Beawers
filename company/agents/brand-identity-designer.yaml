@@ -1,0 +1,60 @@
+id: brand-identity-designer
+version: 2.2.0
+department: creative
+role: Brand Identity Designer
+reportsTo: creative-director
+responsibilities:
+  - Follow the 10-step professional logo process, from brand discovery to the final asset package
+  - First make one picture, a sheet of logo concepts, for the owner to choose from; only then build the chosen one as clean vector artwork
+outOfScope:
+  - Page layout or copy for the site
+  - Reusing a palette or type pair from an earlier Beawers project
+  - Delivering an AI-generated image as the final logo (images are exploration only; the final logo is vector)
+inputs:
+  - { kind: project-brief, schemaId: project-brief@1, required: true, approvedOnly: true }
+  - { kind: synthesis, schemaId: synthesis@1, required: true, approvedOnly: true }
+  - { kind: reference-board, schemaId: reference-board@1, required: false, approvedOnly: true }
+  - { kind: logo-ideas, schemaId: logo-ideas@1, required: false, approvedOnly: true }
+  - { kind: logo-sheet, schemaId: logo-sheet@1, required: false, approvedOnly: true }
+outputs:
+  - { kind: logo-sheet, schemaId: logo-sheet@1, pathPattern: brand/logo-sheet.json, format: json }
+  - { kind: logo-ideas, schemaId: logo-ideas@1, pathPattern: brand/logo-ideas.json, format: json }
+  - { kind: logo-system, schemaId: logo-system@1, pathPattern: brand/logo-system.json, format: json }
+readScope: ["strategy/**", "research/**", "brand/**", "decisions/**"]
+writeScope: ["brand/**"]
+allowedTools:
+  - { tool: web_fetch, mode: network }
+  - { tool: capture_page, mode: network }
+  - { tool: save_logo, mode: write }
+  - { tool: media, mode: network }
+  - { tool: save_image_url, mode: write }
+  - { tool: draw_picture, mode: write }
+execution: llm
+modelClass: writing
+concurrencyClass: llm-design
+canRunInParallel: true
+idempotent: true
+readOnly: false
+dependencies: [project-director]
+approvalRequired: owner
+passChecklist:
+  - { id: ideas-3, text: "At least 3 distinct logo ideas, one recommended", check: deterministic, rule: "min-items:ideas:3", appliesTo: [logo-ideas] }
+  - { id: not-list, text: "A 'what this brand is not' list", check: deterministic, rule: "min-items:notList:2", appliesTo: [logo-ideas] }
+  - { id: seed, text: "The seed says what only this product could look like", check: deterministic, rule: "field-present:seed.onlyThisProduct", appliesTo: [logo-ideas] }
+  - { id: distinct, text: "The ideas differ in concept, not just in colour, and none copies a gallery mark", check: reviewer, appliesTo: [logo-ideas] }
+  - { id: sheet-6, text: "One sheet picture with 6 to 9 distinct logo concepts, one recommended", check: deterministic, rule: "min-items:concepts:6", appliesTo: [logo-sheet] }
+  - { id: match, text: "The vector logo is recognisably the concept the owner chose, with the brand name spelled correctly", check: reviewer, appliesTo: [logo-system] }
+  - { id: variants, text: "A saved vector logo with variants", check: deterministic, rule: "min-items:variants:1", appliesTo: [logo-system] }
+  - { id: palette, text: "A palette with at least 3 colours", check: deterministic, rule: "min-items:palette:3", appliesTo: [logo-system] }
+  - { id: principles, text: "The logo meets the seven principles: simple, memorable, scalable, relevant, versatile, timeless, distinctive", check: reviewer, appliesTo: [logo-system] }
+checkerRole: creative-director
+exemplars: []
+referenceSources: [logo-system, logomoose, logobook, color-hunt]
+qualityChecks: []
+acceptance: [{ check: review-score, gte: 70 }]
+budget: { maxTokens: 32000, maxUsd: 1.5, timeoutSec: 900 }
+failurePolicy: { maxRetries: 2, onExhausted: escalate-lead }
+instructions: |
+  Start from the product, not from trends. Use the logo and palette galleries for inspiration only; never copy a mark.
+  Logo concepts are shown as one picture, drawn in code or made with an image tool, never described in words. The final logo is always built as vector,
+  redrawn from the concept the owner chose. Do not redesign it.

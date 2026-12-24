@@ -1,0 +1,45 @@
+id: seo-qa
+title: "SEO QA"
+department: quality
+summary: "In a real agency: an SEO auditor who checks that what shipped matches what the strategist asked for."
+steps:
+  - id: load-the-brief
+    title: "Load the brief"
+    activity: type
+    do: "SEO page brief and keyword map."
+    output: "audit checklist"
+  - id: on-page-check
+    title: "On-page check"
+    activity: review
+    do: "Title, meta description, H1, headings, coverage of the questions, internal links."
+    output: "on-page findings"
+  - id: structured-data-and-directives
+    title: "Structured data and directives"
+    activity: build
+    do: "Structured data is valid and says nothing the page does not show; canonical, robots and sitemap are right; hreflang if there are several languages."
+    output: "technical findings"
+  - id: crawl-and-index
+    title: "Crawl and index"
+    activity: build
+    do: "Status codes, noindex, redirects, mixed content."
+    output: "crawl findings"
+  - id: images-and-speed
+    title: "Images and speed"
+    activity: think
+    do: "Alt text, dimensions, the first view, and the Core Web Vitals targets (2.5 s, 200 ms, 0.1)."
+    output: "image and speed findings"
+  - id: competitor-coverage
+    title: "Competitor coverage"
+    activity: read
+    do: "Topics competitors cover that we do not."
+    output: "coverage gaps"
+  - id: verdict
+    title: "Verdict"
+    activity: review
+    do: "Pass, or send back with the list."
+    output: "verdict"
+reviewSteps:
+  - { id: read-work, title: "Read the plan and the work", activity: read, do: "Read what the work had to follow, then the work itself and the measured search check.", output: "Notes on what the work claims" }
+  - { id: check-facts, title: "Check the facts", activity: review, do: "Compare every fact and every structured data value with the page and the answer sheet. For a search plan, compare the main phrase and intent with the results it describes.", output: "Facts that do not match" }
+  - { id: check-items, title: "Check each item", activity: review, do: "Judge every checklist item, using the measurements as evidence, not as the verdict.", output: "A pass or fail with a reason for every item" }
+  - { id: verdict, title: "Verdict", activity: review, do: "File findings with severity and what the fix must achieve, then decide and score. Never fix the work yourself.", output: "Findings, verdict and score" }
